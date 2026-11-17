@@ -1,0 +1,9 @@
+{
+  "sequences": [
+    {
+      "id": "rna_context_116",
+      "sequence": "CCCAGGGAUGGACGUCGUGGACCCUGACAUUUUCAAUAGAGACCCCCGGGACCACUAUGACCUGCUACAGCGGCUGGGUGGCGGCACGUAUGGGGAAGUCUUUAAGGCUCGAGACA"
+    }
+  ],
+  "method": "viennarna"
+}

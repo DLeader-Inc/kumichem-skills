@@ -1,0 +1,13 @@
+{
+  "name": "kumichem-skills",
+  "version": "2.9.1",
+  "description": "RNA tools and research workflows through KumiChem APIs. Own account and credits required.",
+  "author": {
+    "name": "DLeader, Inc.",
+    "url": "https://www.dleader.co.jp/"
+  },
+  "homepage": "https://www.kumichem.ai/api-skills",
+  "repository": "https://github.com/DLeader-Inc/kumichem-skills",
+  "license": "MIT AND CC-BY-NC-4.0",
+  "skills": "./skills/"
+}

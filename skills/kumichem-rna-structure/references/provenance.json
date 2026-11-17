@@ -1,0 +1,20 @@
+{
+  "version": "standalone-tool-skill-v1",
+  "scope": "Read-only source snapshot; runtime discovery and actual result/reference metadata remain authoritative",
+  "tool": "rna_structure",
+  "source_hashes": [
+    {
+      "source_label": "SaaS catalog.py",
+      "sha256": "349cff254f2b6a1db1dc4ea97615f0c128ef43ace628c8c764e5bde7f28a11b2"
+    },
+    {
+      "source_label": "SaaS science_schemas.py",
+      "sha256": "5a882110e800c3cf696aab3e7bb56c3501095d405603b073aa9af713a4382d37"
+    },
+    {
+      "source_label": "SaaS executor.py",
+      "sha256": "715a4915af10331cf302f57985be27d6526050dfdf7c5ee5c381f81380b86345"
+    }
+  ],
+  "client_sha256": "b891d1bd68dd0dca26c564188947edcdfc640d661b9bcc198ce2ce9e87242e66"
+}

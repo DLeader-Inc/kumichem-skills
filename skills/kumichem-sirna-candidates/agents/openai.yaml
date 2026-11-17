@@ -1,0 +1,4 @@
+interface:
+  display_name: "siRNA scientific tool"
+  short_description: "Batch scientific calls with explicit evidence limits"
+  default_prompt: "Use $kumichem-sirna-candidates to evaluate my supplied inputs."

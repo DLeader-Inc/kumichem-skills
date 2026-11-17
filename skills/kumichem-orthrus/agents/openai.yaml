@@ -1,0 +1,3 @@
+interface:
+  display_name: "Orthrus mature mRNA features"
+  short_description: "Represent complete mature mRNA with the official Orthrus checkpoint; not an ASO activity predictor."

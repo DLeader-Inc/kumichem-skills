@@ -1,0 +1,3 @@
+interface:
+  display_name: "KumiChem ASO Activity"
+  short_description: "Predict individual or batched RNase H ASO activity"

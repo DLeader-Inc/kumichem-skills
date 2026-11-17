@@ -1,0 +1,17 @@
+{
+  "items": [
+    {
+      "id": "cds",
+      "sequence": "ATGGAATTCTAA",
+      "mode": "cds",
+      "constraints": [
+        {
+          "kind": "avoid_pattern",
+          "pattern": "GAATTC"
+        }
+      ],
+      "max_random_iterations": 500,
+      "seed": 17
+    }
+  ]
+}

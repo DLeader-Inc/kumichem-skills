@@ -1,0 +1,39 @@
+{
+  "version": "2.9.1",
+  "skill": "kumichem-aso-activity",
+  "files": {
+    "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
+    "SKILL.md": "79a16bd1dcf1dcd0fffdb1efe6fc8766352ef24fb168352572b1598f089ad0da",
+    "agents/openai.yaml": "becce635979db828bfa63b7cd9b865043ee9b14e3ca817ed28cde4e8d1db9d31",
+    "assets/batch.json": "55c45a52a29cc66f97244ca8f03b7357cb1358673bb06ca7184da0434a53156e",
+    "assets/single-explicit.json": "43103b8119e4c904d89ee9d72ea340171737051e7619beb047bd71449836b26f",
+    "assets/single-template.json": "1a76822d036bb317849de2c2d7c1fd00679877e8c9bd70ba1ac6791c9b7720f3",
+    "references/activity.md": "9b6086a268c25a0c72f0e0abd257df039564f2be84df2b470bdecee73cdffa0a",
+    "references/api.md": "2229f708b1a6d968c2fbe497aabdc5d440bf3afacbb96ce834724c9559ffe892",
+    "references/examples.md": "aab0077c77c2d1b47b643667dd76030dcefa250bfed2108b2b34a5b85e4c5629",
+    "references/natural-language-examples.md": "82eab5b5ea459609e398216861a6091d6dc430e506a72af3017849252e7f3fe5",
+    "references/prediction-directions.md": "93aa6f44323e40df8c0278185806257ec146a4af2336fa7a9cc789044aac6ade",
+    "references/provenance.json": "9b51cf6a6e0be87e08ff68e39979a97bf9e157d78eaa40237cbda73fcec3f639",
+    "references/updates.md": "a61527039cef03db2b70ab8d857ea8bddb77e1a50331a424831682563a250497",
+    "scripts/client.py": "39de9c91979f2b82b3e82584e3e009ba048995ce72284a41db3926f96ff095b3",
+    "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
+    "scripts/maintenance.py": "24c13d57ed093fceb1336beef3eb834991e13e321cd51091bd1c238e091a161c",
+    "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",
+    "scripts/self_test.py": "3da779734603fbff37eb68cf8fc71a4c1e668d77c2564b5f6683ccea54c1b7f9",
+    "scripts/suite_installer.py": "3d336cad6700f9b06d768cc7c96af694ad52df78c492f74930ab03f3929ef151"
+  },
+  "runtime_dependencies": [
+    "Python 3.10+ standard library",
+    "Private Auth0-account API key"
+  ],
+  "requires": {
+    "discovery_protocol": 1,
+    "tools": {
+      "aso_activity": "1.0.0"
+    }
+  },
+  "licensing": {
+    "default": "MIT",
+    "overrides": {}
+  }
+}

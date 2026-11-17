@@ -1,0 +1,13 @@
+{
+  "items": [
+    {
+      "id": "gapmer_example",
+      "sequence": "AGCAGGTCATAGTGGT",
+      "operation": "gapmer",
+      "left_wing": 3,
+      "right_wing": 3,
+      "wing_sugar": "LNA",
+      "backbone": "PS"
+    }
+  ]
+}

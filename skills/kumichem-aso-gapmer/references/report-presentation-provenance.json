@@ -1,0 +1,37 @@
+{
+  "source": "current AWSbio production runtime",
+  "commit": "12f8f27f99082f374f48bdb72beff3065a0d65cd",
+  "source_file": "agent_fastapi_server_multiturn.py",
+  "source_function": "generate_report_pdf_mdpdf",
+  "source_file_sha256": "3c4c01988c9710db9094189f2f1e9dcf671e8a6d0d98d0ca9fe90e1370117b92",
+  "production_chromium_script_sha256": "1c7bcfc46e7fc3d56ff5d8e5d20ad2a306990b0bfd8f93a187c4276cd90daedf",
+  "css_asset": "assets/report.css",
+  "css_sha256": "0671bd93bd8b51c08f5eb4d5626fc0514daa791fba2eb3f356624e529bb8ed91",
+  "css_copied_verbatim": true,
+  "wide_table_font_steps": [
+    [
+      13,
+      5.5
+    ],
+    [
+      10,
+      6.5
+    ],
+    [
+      7,
+      7.5
+    ],
+    [
+      5,
+      8.5
+    ]
+  ],
+  "figure_requirements_source": "current MongoDB ASO Design template, read through /templates",
+  "scientific_template_or_scoring_rules_changed": false,
+  "local_rendering": "Shared CSS with renderer-specific compatibility safeguards; not a claim of identical pagination across engines",
+  "figure_template_identity": {
+    "source": "mongodb",
+    "title": "ASO Design",
+    "prompt_sha256": "b31ca22fc7f1e45f66162f877a4855897116be27f50a939ae9a941ffb4b745cb"
+  }
+}

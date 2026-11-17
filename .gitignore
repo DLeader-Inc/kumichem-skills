@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+*credentials*.json
+api_state.json
+versions.lock.json
+.runs/
+dist/

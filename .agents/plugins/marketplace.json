@@ -1,0 +1,23 @@
+{
+  "name": "kumichem",
+  "plugins": [
+    {
+      "name": "kumichem-skills",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "interface": {
+        "displayName": "KumiChem"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ],
+  "interface": {
+    "displayName": "KumiChem"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kumichem-skills",
+  "version": "2.9.1",
+  "description": "RNA tools and research workflows through KumiChem APIs. Own account and credits required.",
+  "author": {
+    "name": "DLeader, Inc.",
+    "url": "https://www.dleader.co.jp/"
+  },
+  "homepage": "https://www.kumichem.ai/api-skills",
+  "repository": "https://github.com/DLeader-Inc/kumichem-skills",
+  "license": "MIT AND CC-BY-NC-4.0",
+  "keywords": [
+    "bioinformatics",
+    "RNA",
+    "ASO",
+    "siRNA",
+    "mRNA",
+    "KumiChem"
+  ],
+  "extensions": {
+    "com.openai": {
+      "requires_local_executor": true,
+      "interface": {
+        "displayName": "KumiChem",
+        "shortDescription": "RNA tools and research",
+        "longDescription": "RNA tools and research workflows through KumiChem APIs. Own account and credits required. Single tools and clients are MIT; complete research templates are CC BY-NC 4.0. Local Python execution required. Server implementation and model weights are not included.",
+        "developerName": "DLeader, Inc.",
+        "category": "Productivity",
+        "capabilities": [
+          "RNA structure",
+          "Sequence search",
+          "ASO",
+          "siRNA",
+          "mRNA"
+        ],
+        "websiteURL": "https://www.kumichem.ai/api-skills",
+        "supportURL": "https://www.dleader.co.jp/",
+        "defaultPrompt": [
+          "Predict the RNA secondary structure of GGGAAACCC.",
+          "Search my oligonucleotide against human mature and precursor RNA."
+        ],
+        "composerIcon": "./assets/kumichem-logo.png",
+        "logo": "./assets/kumichem-logo.png"
+      }
+    }
+  }
+}

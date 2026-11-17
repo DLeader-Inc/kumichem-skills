@@ -1,0 +1,17 @@
+{
+  "name": "kumichem",
+  "owner": {
+    "name": "DLeader, Inc.",
+    "url": "https://www.dleader.co.jp/"
+  },
+  "plugins": [
+    {
+      "name": "kumichem-skills",
+      "source": "./",
+      "description": "RNA tools and research workflows through KumiChem APIs. Own account and credits required."
+    }
+  ],
+  "metadata": {
+    "description": "KumiChem RNA tools and complete research workflows"
+  }
+}

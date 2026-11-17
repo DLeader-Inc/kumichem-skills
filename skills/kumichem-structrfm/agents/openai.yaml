@@ -1,0 +1,3 @@
+interface:
+  display_name: "structRFM RNA features and secondary structure"
+  short_description: "Extract RNA features or predict secondary structure with released structRFM weights; not potency or toxicity."

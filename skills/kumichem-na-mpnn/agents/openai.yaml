@@ -1,0 +1,3 @@
+interface:
+  display_name: "NA-MPNN nucleic-acid sequence design"
+  short_description: "Design RNA/DNA sequences conditioned on a supplied structure; not affinity or therapeutic efficacy."

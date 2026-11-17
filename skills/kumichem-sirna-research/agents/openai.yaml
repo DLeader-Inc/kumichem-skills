@@ -1,0 +1,4 @@
+interface:
+  display_name: "siRNA research"
+  short_description: "Interactive design and frozen-method research replay"
+  default_prompt: "Use $kumichem-sirna-research to plan a research study with me."

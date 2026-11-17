@@ -1,0 +1,47 @@
+{
+  "source_revision": "089fa52cfe28389beeaf968cb2b55cd5a44e1abf",
+  "files": [
+    {
+      "source": "workflow_diagnostics.py",
+      "source_sha256": "ee7508abb69d44ec3848539066abbeef4c34948c01aef129c8defc45b68043e0",
+      "bundled": "scripts/frozen/workflow_diagnostics.py",
+      "bundled_sha256": "4dfe1007f58bfb0879856b73aca8001b96d61ba11446cc7c0b14d7c61a688ded",
+      "extraction": "AST selected definitions; standard-library imports only"
+    },
+    {
+      "source": "fixed_aso_scoring.py",
+      "source_sha256": "c9550d77a15d308049c91680411fa63fa94ff10dc918d8c727d779990633efa6",
+      "bundled": "scripts/frozen/fixed_aso_scoring.py",
+      "bundled_sha256": "db47c75cb8f5aee7c8c0b5acaf53cc9ea770fb6952d9d9eeb199b8c99ce58ff1",
+      "extraction": "AST selected definitions; standard-library imports only"
+    },
+    {
+      "source": "aso_baseline_scoring.py",
+      "source_sha256": "f5118291eb7289d5009462e26cd2d27b971e7a2cfbc82ab3094745c207ff1c2b",
+      "bundled": "scripts/frozen/aso_baseline_scoring.py",
+      "bundled_sha256": "a7e065edfb92f744d40465931b5c4460f7327b17268c609a69da81bccfb6bc7b",
+      "extraction": "AST selected definitions; standard-library imports only"
+    },
+    {
+      "source": "aso_method_contract.py",
+      "source_sha256": "71ea13082d1231e5fb40060f97cb2c347c07a54bb9a837331dbe516bb04115ff",
+      "bundled": "scripts/frozen/aso_method_contract.py",
+      "bundled_sha256": "f3427cb2abf7aad2d9f07d2e8254111fb4b0a18233252fb7321005154e0f92d8",
+      "extraction": "AST selected definitions; standard-library imports only"
+    },
+    {
+      "source": "tool/rna_therapeutics.py",
+      "source_sha256": "6e3846ea7162f2988abe05c614033998a334da893aaa47d03255a4daa7d67e77",
+      "bundled": "scripts/frozen/sequence.py",
+      "bundled_sha256": "52ccaedacae13706ab34a6d9fb60d67ebf9132f865e23b16825826f8310a4cf5",
+      "extraction": "AST selected definitions; standard-library imports only"
+    },
+    {
+      "source": "tool/rna_therapeutics.py",
+      "source_sha256": "6e3846ea7162f2988abe05c614033998a334da893aaa47d03255a4daa7d67e77",
+      "bundled": "scripts/frozen/chemistry.py",
+      "bundled_sha256": "75daa37a0713894feddd5e0caf1d5f9421a7681c44b71a71fd1cfae54a7beee7",
+      "extraction": "AST chemistry representations only; no model execution"
+    }
+  ]
+}

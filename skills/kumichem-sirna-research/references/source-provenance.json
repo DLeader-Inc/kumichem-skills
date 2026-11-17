@@ -1,0 +1,13 @@
+{
+  "source_commit": "d46c35f1ca0792c9ee31bda6e9e03107d3cf4e8a",
+  "template_title": "siRNA Design",
+  "prompt_sha256": "8f227e042bb255e262dc5d42a30c259810c11e6be57ecc8f8942520c3c687623",
+  "bound_session": "555d6701-98f9-474f-bc79-86da85bbc335",
+  "readback": "AWSbio8001 MongoDB prompt matched build snapshot; read-only check",
+  "helper_scope": "portable deterministic arithmetic and formatting; not old Agent runtime",
+  "extracted_checks": {
+    "source": "dleader_agent/report_delivery.py",
+    "source_sha256": "1f4b837ad0676cf2dbe0400770fc4356c6dd66066690278a4dd9717b60359cea",
+    "adaptation": "same evidence/finalization checks with local-only reference formatting; no server import"
+  }
+}

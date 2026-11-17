@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "S243N_seed_2_8",
+      "sequence": "AUUCCUU"
+    },
+    {
+      "id": "L265P_seed_2_8",
+      "sequence": "UCGGUCG"
+    }
+  ],
+  "databases": [
+    "hs_gencode_mature"
+  ],
+  "max_errors": 0,
+  "count_mode": "indexed",
+  "summary_only": true,
+  "intended_gene_ids": [
+    "Ensembl:ENSG00000172936"
+  ],
+  "intended_accessions": []
+}

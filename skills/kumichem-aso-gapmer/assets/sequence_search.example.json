@@ -1,0 +1,9 @@
+{
+  "items": [{"id": "example_001", "sequence": "ACGTACGTACGTACGTACGT"}],
+  "databases": ["hs_gencode_mature", "hs_gencode_premrna"],
+  "max_errors": 3,
+  "summary_only": true,
+  "detail_limit": 20,
+  "intended_accessions": [],
+  "intended_gene_ids": []
+}

@@ -1,0 +1,34 @@
+{
+  "version": "2.9.1",
+  "skill": "kumichem-mrna-cds-optimize",
+  "files": {
+    "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
+    "SKILL.md": "cefec2a9c66394545e9ef7e32f17cb74877666c026af8eeb20b28554b4e04163",
+    "agents/openai.yaml": "5eb74ec4ea8a7e1d6ad5d79ebcdef854613bb0d211a96391b4e3e18134bf37d1",
+    "assets/mrna_optimize.json": "b80b5f71cabf0b507725225902370c2dab9a2b0278e0e43b91cec5587964cbaa",
+    "references/api.md": "24dbb7e9993b490e0c9638bcffc72bef8376e3615007f197db7abc166d97e91e",
+    "references/natural-language-examples.md": "0053999458065f41abffaf1f344fa0ef703826a59d30bbf2a7ca479bf937c826",
+    "references/tool.md": "d05ac668ff6621c0756695ba5e43438d6ef53ed845d046d12af7e34487634683",
+    "references/updates.md": "a61527039cef03db2b70ab8d857ea8bddb77e1a50331a424831682563a250497",
+    "scripts/client.py": "39de9c91979f2b82b3e82584e3e009ba048995ce72284a41db3926f96ff095b3",
+    "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
+    "scripts/maintenance.py": "24c13d57ed093fceb1336beef3eb834991e13e321cd51091bd1c238e091a161c",
+    "scripts/mrna_optimize.py": "67a806c28da514c86e7199c1271f956c5c8d44b846e7c1d0d62f0a19629081c9",
+    "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",
+    "scripts/suite_installer.py": "3d336cad6700f9b06d768cc7c96af694ad52df78c492f74930ab03f3929ef151"
+  },
+  "runtime_dependencies": [
+    "Python 3.10+ standard library",
+    "Private Auth0-account API key"
+  ],
+  "requires": {
+    "discovery_protocol": 1,
+    "tools": {
+      "mrna_optimize": "1.0.0"
+    }
+  },
+  "licensing": {
+    "default": "MIT",
+    "overrides": {}
+  }
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "RhoDesign RNA inverse folding"
+  short_description: "Design RNA sequences conditioned on a supplied RNA 3D structure; not de novo affinity prediction."

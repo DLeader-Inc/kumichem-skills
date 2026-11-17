@@ -1,0 +1,3 @@
+interface:
+  display_name: "KumiChem Sequence Search"
+  short_description: "Search mature and precursor RNA complementarity"

@@ -1,0 +1,84 @@
+{
+  "version": "2.9.1",
+  "skill": "kumichem-aso-gapmer",
+  "files": {
+    "LICENSE": "538dcea13785181b16ca43e72c1e76621781ff5009bb0121015a53db0eb0966e",
+    "LICENSES/CC-BY-NC-4.0.txt": "cc97a2c4ff7723a1f25179dc7c18f676fa84191bbb36ea7d0061acaf3c102559",
+    "LICENSES/MIT.txt": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
+    "SKILL.md": "6bb78b27108612b77186aeac8f8fbea24b9d3fa07e0117fe91ea9369be2bf5ec",
+    "agents/openai.yaml": "eead48ed5c7e0445bf63423fcd6e6a0d826fb981aabd9abb7e5ef198afb5b562",
+    "assets/agent-queries.json": "4651d6c0b069875541522209763d22faa43ddf70a76c3b75354f3533510ea41c",
+    "assets/report.css": "0671bd93bd8b51c08f5eb4d5626fc0514daa791fba2eb3f356624e529bb8ed91",
+    "assets/rna_structure.example.json": "64e2265eb13a57f8910f2ea368b0c36474aac61654b67509009bf5a42c518404",
+    "assets/sequence_search.example.json": "76abc8c2ddcb6d953f1939af091abcfdd43830844e356033fca28e101b1dca7c",
+    "references/api.md": "24dbb7e9993b490e0c9638bcffc72bef8376e3615007f197db7abc166d97e91e",
+    "references/applicability.md": "244c9acefcad602d7a667b72c99c0b4654e9e818cf6b9491593a66648ee24021",
+    "references/calling-examples.md": "0d7ab2e2377b86b191a913b3e2445cdd6b50f847cad6cf193ed962119dbeafc1",
+    "references/helpers.md": "8ab5607e26db0d28e6edfdf43de64e760b06e4d83077a21d6dbe9b3943445658",
+    "references/interactive-extensions.md": "c6f79d19c899220ebcf4fe3434b4ba39f126d380828844b3388e6c20c1a6782b",
+    "references/natural-language-examples.md": "6a02481e8a043377b7f44073937ef1483eed667040715ad49407bb445c8e168a",
+    "references/prediction-directions.md": "93aa6f44323e40df8c0278185806257ec146a4af2336fa7a9cc789044aac6ade",
+    "references/report-formats.md": "9449696d8108f3b8f1d1138052a19a6a437f820f88995e8ff85dd59fa06f26d0",
+    "references/report-presentation-provenance.json": "f2eb956c4a88659201bf14bb0e2b5316dfe16d90931b5e48a2d2f3a463e8f874",
+    "references/report-presentation.md": "efb8248835598c10c42d4afce1b0cc4f2e5af4bf66f44eb408898ce7c1cf9265",
+    "references/research-template.md": "a2eb43eccaf152939f0a03a2498977aebb444e35f1da8533bb7c3fbd67f47ce0",
+    "references/source_provenance.json": "3c6b0286be2d2d70208d2960472c9c6451b5a65f14c1cad92382a08eed3587f8",
+    "references/updates.md": "a61527039cef03db2b70ab8d857ea8bddb77e1a50331a424831682563a250497",
+    "scripts/client.py": "39de9c91979f2b82b3e82584e3e009ba048995ce72284a41db3926f96ff095b3",
+    "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
+    "scripts/frozen/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/frozen/aso_baseline_scoring.py": "a7e065edfb92f744d40465931b5c4460f7327b17268c609a69da81bccfb6bc7b",
+    "scripts/frozen/aso_method_contract.py": "f3427cb2abf7aad2d9f07d2e8254111fb4b0a18233252fb7321005154e0f92d8",
+    "scripts/frozen/chemistry.py": "75daa37a0713894feddd5e0caf1d5f9421a7681c44b71a71fd1cfae54a7beee7",
+    "scripts/frozen/fixed_aso_scoring.py": "db47c75cb8f5aee7c8c0b5acaf53cc9ea770fb6952d9d9eeb199b8c99ce58ff1",
+    "scripts/frozen/sequence.py": "52ccaedacae13706ab34a6d9fb60d67ebf9132f865e23b16825826f8310a4cf5",
+    "scripts/frozen/workflow_diagnostics.py": "4dfe1007f58bfb0879856b73aca8001b96d61ba11446cc7c0b14d7c61a688ded",
+    "scripts/maintenance.py": "24c13d57ed093fceb1336beef3eb834991e13e321cd51091bd1c238e091a161c",
+    "scripts/render_report.py": "beb32ef9468da23e9276301d7a628ad4316e7ef8688a4c5314d51926cc021ba8",
+    "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",
+    "scripts/science.py": "0d97e97bc7d66e5aa88731d8f25e31e8b0ec76cf7d69e9bf91ad0a42cbf59489",
+    "scripts/suite_installer.py": "3d336cad6700f9b06d768cc7c96af694ad52df78c492f74930ab03f3929ef151"
+  },
+  "runtime_dependencies": [
+    "Python 3.10+ standard library",
+    "Private Auth0-account API key"
+  ],
+  "requires": {
+    "discovery_protocol": 1,
+    "tools": {
+      "rna_structure": "1.0.0",
+      "aso_activity": "1.0.0",
+      "sequence_search": "2.0.0",
+      "rna_transcript": "1.0.0",
+      "ensembl_gene": "1.0.0",
+      "rna_reactivity": "1.0.0",
+      "rnahybrid_energy_batch": "1.0.0",
+      "oligo_toxicity_batch": "1.0.0"
+    }
+  },
+  "template": {
+    "id": "aso-gapmer-research",
+    "version": "2.0.0",
+    "path": "references/research-template.md",
+    "sha256": "a2eb43eccaf152939f0a03a2498977aebb444e35f1da8533bb7c3fbd67f47ce0"
+  },
+  "licensing": {
+    "default": "MIT",
+    "overrides": {
+      "SKILL.md": "CC-BY-NC-4.0",
+      "agents/openai.yaml": "CC-BY-NC-4.0",
+      "assets/agent-queries.json": "CC-BY-NC-4.0",
+      "references/api.md": "CC-BY-NC-4.0",
+      "references/applicability.md": "CC-BY-NC-4.0",
+      "references/calling-examples.md": "CC-BY-NC-4.0",
+      "references/helpers.md": "CC-BY-NC-4.0",
+      "references/interactive-extensions.md": "CC-BY-NC-4.0",
+      "references/natural-language-examples.md": "CC-BY-NC-4.0",
+      "references/prediction-directions.md": "CC-BY-NC-4.0",
+      "references/report-formats.md": "CC-BY-NC-4.0",
+      "references/report-presentation.md": "CC-BY-NC-4.0",
+      "references/research-template.md": "CC-BY-NC-4.0",
+      "references/updates.md": "CC-BY-NC-4.0"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "id": "map4k1_example",
+  "aso_sequence_5_to_3": "AGCAGGTCATAGTGGT",
+  "rna_context": "CCCAGGGAUGGACGUCGUGGACCCUGACAUUUUCAAUAGAGACCCCCGGGACCACUAUGACCUGCUACAGCGGCUGGGUGGCGGCACGUAUGGGGAAGUCUUUAAGGCUCGAGACA",
+  "chemistry_template": "LNA_3_10_3_PS",
+  "dosage": 200,
+  "transfection_method": "Other",
+  "target_gene": "MAP4K1"
+}

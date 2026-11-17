@@ -1,0 +1,111 @@
+{
+  "version": "2.9.1",
+  "api_url": "https://api.kumichem.ai/api",
+  "skills": [
+    {
+      "name": "kumichem-aso-gapmer",
+      "description": "Design and evaluate RNase H gapmer ASOs interactively using KumiChem scientific APIs, local evidence files, and the host agent's own planning, writing and review. Supports individual tools and complete research; does not predict splice-switching ASO efficacy.",
+      "license": "CC-BY-NC-4.0"
+    },
+    {
+      "name": "kumichem-aso-activity",
+      "description": "Predict activity for a supplied RNase H gapmer ASO or a batch of chemical designs through KumiChem APIs. Use for individual activity calls and chemistry comparisons, not a full ASO design workflow or splice-switching efficacy.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-rna-structure",
+      "description": "Compute RNA secondary structures for supplied sequences using KumiChem ViennaRNA or RNAFM APIs. Use for a single fold, explicit RNA context windows or batched folds, not RNA 3D modelling or chemically modified duplex Tm.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-sequence-search",
+      "description": "Search supplied oligonucleotide sequences against KumiChem human mature RNA and precursor RNA references. Use for individual or batch complementarity counts and bounded alignment details, with explicit intended-target exclusions and edit distance.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-sirna-candidates",
+      "description": "Generate siDirect rule-based siRNA candidate evidence for supplied targets; not learned activity or a complete study.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-mrna-cds-optimize",
+      "description": "Optimize supplied coding sequences with independent synonymous search and real RNA folding; not a complete mRNA study.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-sirna-research",
+      "description": "Design and evaluate complete siRNA research with interactive planning or frozen-method replay; host-owned memory and report review.",
+      "license": "CC-BY-NC-4.0"
+    },
+    {
+      "name": "kumichem-mrna-research",
+      "description": "Design and evaluate coding mRNA without LinearDesign with interactive planning or frozen-method replay; not full-construct or modified-base efficacy.",
+      "license": "CC-BY-NC-4.0"
+    },
+    {
+      "name": "kumichem-oligo-design",
+      "description": "Prepare oligonucleotide QC, candidate windows, chemistry representations, DNA/DNA Tm or seed/contiguous scans; not learned activity or a complete study.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-target-safety",
+      "description": "Retrieve and interpret GWAS positional associations and gnomAD gene constraint for a target; supporting evidence, not a drug-safety score.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-dna-optimize",
+      "description": "Optimize supplied DNA or CDS under explicit sequence constraints and codon objectives using hosted DNA Chisel; not full mRNA expression prediction.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-rna-probing",
+      "description": "Process supplied experimental SHAPE or DMS FASTQ reads with hosted ShapeMapper or SEISMIC-RNA, including controls, coverage checks and resumable result downloads. Not sequence-only reactivity prediction.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-orthrus",
+      "description": "Represent complete mature mRNA with the official Orthrus checkpoint; not an ASO activity predictor.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-na-mpnn",
+      "description": "Design RNA/DNA sequences conditioned on a supplied structure; not affinity or therapeutic efficacy.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-structrfm",
+      "description": "Extract RNA features or predict secondary structure with released structRFM weights; not potency or toxicity.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-ribodiffusion",
+      "description": "Generate RNA sequences from a supplied 3D backbone with diffusion; not a complete aptamer discovery study.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-mrnabert",
+      "description": "Extract mRNA embeddings with explicit UTR/CDS tokenization; not calibrated expression or modified-base efficacy.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-derna",
+      "description": "Design synonymous RNA from a protein with the original DERNA MFE/CAI objective; not a complete mRNA study.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-skills-v3",
+      "description": "Use KumiChem V3 scientific APIs from an external agent: compose atomic tools, follow a host-executed Interactive workflow, or delegate a complete research run to the hosted Agent Loop. license: MIT",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-rhodesign",
+      "description": "Design RNA sequences conditioned on a supplied RNA 3D structure; not de novo affinity prediction.",
+      "license": "MIT"
+    },
+    {
+      "name": "kumichem-clinaso",
+      "description": "Add RNase H preference, mapped genomic SNP overlap or supplied-ortholog similarity evidence to gapmer ASOs using KumiChem; not a full ClinASO design pipeline or calibrated activity model.",
+      "license": "MIT"
+    }
+  ]
+}

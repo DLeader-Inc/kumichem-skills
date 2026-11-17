@@ -1,0 +1,4 @@
+interface:
+  display_name: "mRNA research"
+  short_description: "Interactive design and frozen-method research replay"
+  default_prompt: "Use $kumichem-mrna-research to plan a research study with me."

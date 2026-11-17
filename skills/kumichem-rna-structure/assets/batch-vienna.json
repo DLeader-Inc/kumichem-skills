@@ -1,0 +1,13 @@
+{
+  "sequences": [
+    {
+      "id": "rna_context_116",
+      "sequence": "CCCAGGGAUGGACGUCGUGGACCCUGACAUUUUCAAUAGAGACCCCCGGGACCACUAUGACCUGCUACAGCGGCUGGGUGGCGGCACGUAUGGGGAAGUCUUUAAGGCUCGAGACA"
+    },
+    {
+      "id": "synthetic_hairpin",
+      "sequence": "GGGAAACCC"
+    }
+  ],
+  "method": "viennarna"
+}

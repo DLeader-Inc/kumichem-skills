@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "id": "map4k1_site101",
+      "sequence": "AGCAGGTCATAGTGGT"
+    }
+  ],
+  "databases": [
+    "hs_gencode_mature",
+    "hs_gencode_premrna"
+  ],
+  "max_errors": 0,
+  "summary_only": true,
+  "intended_gene_ids": [],
+  "intended_accessions": [
+    "ENST00000396857.7",
+    "ENSG00000104814.14:premrna"
+  ]
+}

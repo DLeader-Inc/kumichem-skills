@@ -1,0 +1,3 @@
+interface:
+  display_name: "KumiChem RNA Structure"
+  short_description: "Fold RNA sequences with ViennaRNA or RNAFM"

@@ -1,0 +1,3 @@
+interface:
+  display_name: "mRNABERT mRNA features"
+  short_description: "Extract mRNA embeddings with explicit UTR/CDS tokenization; not calibrated expression or modified-base efficac"

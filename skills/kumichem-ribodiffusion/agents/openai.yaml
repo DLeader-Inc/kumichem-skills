@@ -1,0 +1,3 @@
+interface:
+  display_name: "RiboDiffusion RNA inverse folding"
+  short_description: "Generate RNA sequences from a supplied 3D backbone with diffusion; not a complete aptamer discovery study."

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "workflow": "mrna",
+  "mode": "replay",
+  "baseline_session_id": "f62ee1a7-550f-485f-8a63-9cf31901e7ea",
+  "target": "hEPO",
+  "accession": "NM_000799.4",
+  "source_prompt_sha256": "f701208065a25532a1523840b3ba124ce6ffeecc2d1c491adac830481e8ded3d",
+  "required_baseline_inputs": [
+    "original_query",
+    "reference_sequences",
+    "method_definitions",
+    "tool_parameters",
+    "candidate_generation_selection",
+    "model_reference_versions",
+    "repair_settings"
+  ],
+  "count_only": true,
+  "missing_baseline_policy": "stop parity claim, preserve a complete discrepancy report; do not guess historical settings"
+}

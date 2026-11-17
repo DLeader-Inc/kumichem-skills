@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "map4k1_site101",
+      "sequence": "AGCAGGTCATAGTGGT"
+    },
+    {
+      "id": "map4k1_site292",
+      "sequence": "ACCAGAGATAACTCCC"
+    }
+  ],
+  "databases": [
+    "hs_gencode_mature",
+    "hs_gencode_premrna"
+  ],
+  "max_errors": 3,
+  "summary_only": true,
+  "intended_gene_ids": [
+    "Ensembl:ENSG00000104814"
+  ],
+  "intended_accessions": []
+}

@@ -1,0 +1,13 @@
+{
+  "items": [
+    {
+      "id": "HBB",
+      "resource": "associations",
+      "filters": {
+        "mapped_gene": "HBB"
+      },
+      "max_records": 100,
+      "max_pages": 2
+    }
+  ]
+}

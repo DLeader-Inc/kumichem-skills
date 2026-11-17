@@ -1,0 +1,3 @@
+interface:
+  display_name: "DERNA CDS design"
+  short_description: "Design synonymous RNA from a protein with the original DERNA MFE/CAI objective; not a complete mRNA study."

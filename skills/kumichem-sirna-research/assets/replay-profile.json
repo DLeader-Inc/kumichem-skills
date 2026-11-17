@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "workflow": "sirna",
+  "mode": "replay",
+  "baseline_session_id": "555d6701-98f9-474f-bc79-86da85bbc335",
+  "target": "TTR",
+  "accession": "NM_000371.4",
+  "source_prompt_sha256": "8f227e042bb255e262dc5d42a30c259810c11e6be57ecc8f8942520c3c687623",
+  "required_baseline_inputs": [
+    "original_query",
+    "reference_sequences",
+    "method_definitions",
+    "tool_parameters",
+    "candidate_generation_selection",
+    "model_reference_versions",
+    "repair_settings"
+  ],
+  "count_only": true,
+  "missing_baseline_policy": "stop parity claim, preserve a complete discrepancy report; do not guess historical settings"
+}

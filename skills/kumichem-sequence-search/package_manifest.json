@@ -1,0 +1,46 @@
+{
+  "version": "2.9.1",
+  "skill": "kumichem-sequence-search",
+  "files": {
+    "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
+    "SKILL.md": "cdbde9b4e5db06fd5f2d103153225d05f48325e23c1728a1f1d7c792e8d927ea",
+    "agents/openai.yaml": "3ba5b6a3413a8c1b602a401193fa2406ca9b685eb6c961ab492f76684ce46e16",
+    "assets/batch-dual-summary.json": "51ef82d125f46b1a8e95905a09df3a7d05af1531b9356c3ff55aedfc86e2f17a",
+    "assets/seed-mature-exact.json": "2aeba7740dec7008de4f733d10ee8b81f15a515df89a4cf04e7805d7c72c3cb8",
+    "assets/short6-mature-exact.json": "cbafb1c27f63ad957003ade0b689f9969c71779f147380b8f409e5229ae5088e",
+    "assets/short9-mature-exact.json": "9b764c087379eab2178caf6cb24bf4b4501e1edeaaba3368633ced497d7d5ba0",
+    "assets/single-dual-summary.json": "4050b163a6637f7ba340e27da9987f5200064223857a68268b4edbaceb841958",
+    "assets/single-exact-accessions.json": "c6090af1dcb9919b8aa7c1ab72e75993f4de101349ea2c01307349f8c8035a9d",
+    "assets/single-mature-details.json": "cfa3b2907dfec766cd21f654f242d353b74291087cb68487c9573ace88259f4e",
+    "assets/single-unfiltered-summary.json": "db9f80378c1bf13fad300fcadc2503d5145fccd6b321aa3c3746c3c05c31e653",
+    "references/api.md": "0eaa70a348e71f5ac08a29ecaccacf91328549ca18117afffa2e79f4b7a168df",
+    "references/examples.md": "5dccc4d5124fa058fe6ff1fcebd37fa427fc64c53e44c10d96ac57bd156e583c",
+    "references/natural-language-examples.md": "74ba9a4c0d2a4a94ef690ff1603ec40a786e1d0ef810fcf7308ec51d577be8b5",
+    "references/prediction-directions.md": "93aa6f44323e40df8c0278185806257ec146a4af2336fa7a9cc789044aac6ade",
+    "references/provenance.json": "16c4c5b29231703013d1511ce266215fb748ff7db5b232193ddc561493d07ab7",
+    "references/search.md": "f94180d7c78ce4dfa8688f6022006defa32b0752e294916086b4a01bb1605475",
+    "references/short-exact.md": "565a6bbc32aa78a7c93039893129400def1a7560601b1b425dd365bb35769aa1",
+    "references/updates.md": "a61527039cef03db2b70ab8d857ea8bddb77e1a50331a424831682563a250497",
+    "scripts/client.py": "39de9c91979f2b82b3e82584e3e009ba048995ce72284a41db3926f96ff095b3",
+    "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
+    "scripts/maintenance.py": "24c13d57ed093fceb1336beef3eb834991e13e321cd51091bd1c238e091a161c",
+    "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",
+    "scripts/seed_query.py": "a64ff0a28048c5fa1af1baa9546808eb57823034b1e34e1f2170f0544011fad8",
+    "scripts/self_test.py": "3da779734603fbff37eb68cf8fc71a4c1e668d77c2564b5f6683ccea54c1b7f9",
+    "scripts/suite_installer.py": "3d336cad6700f9b06d768cc7c96af694ad52df78c492f74930ab03f3929ef151"
+  },
+  "runtime_dependencies": [
+    "Python 3.10+ standard library",
+    "Private Auth0-account API key"
+  ],
+  "requires": {
+    "discovery_protocol": 1,
+    "tools": {
+      "sequence_search": "2.0.0"
+    }
+  },
+  "licensing": {
+    "default": "MIT",
+    "overrides": {}
+  }
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "KumiChem Gapmer ASO"
+  short_description: "Interactive RNase H gapmer design using scientific APIs"

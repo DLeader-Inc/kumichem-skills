@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "id": "map4k1_site101",
+      "sequence": "AGCAGGTCATAGTGGT"
+    }
+  ],
+  "databases": [
+    "hs_gencode_mature"
+  ],
+  "max_errors": 3,
+  "summary_only": false,
+  "intended_gene_ids": [
+    "Ensembl:ENSG00000104814"
+  ],
+  "intended_accessions": [],
+  "detail_limit": 20
+}

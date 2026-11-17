@@ -1,0 +1,621 @@
+{
+  "recorded_query": "Design five LNA RNase-H gapmers targeting human MAP4K1; research inhibition target >60%, not guaranteed.",
+  "template_path": "kumichem-aso-gapmer/references/research-template.md",
+  "study": {
+    "target": "Human MAP4K1",
+    "accession": "NM_007181.6",
+    "chemistry": "16 nt LNA 3–10–3 PS",
+    "initial_candidates": 40,
+    "searched_candidates": 15,
+    "recommendations": 5,
+    "highest_base_prediction_percent": 58.52,
+    "biological_goal_met": false,
+    "recommendation_status": "Five exploratory research candidates; the requested inhibition target was not met.",
+    "delivery_note": "The recorded activity evaluation used 200 nM / Other, with missing delivery metadata in its training context. This is a replay setting, not a recommended experimental protocol.",
+    "time_note": "The recorded 49.4 minutes includes integration failures and recovery; it is not a clean-run speed estimate."
+  },
+  "examples": [
+    {
+      "id": "complete-aso",
+      "kind": "research",
+      "title": "Interactive · ASO",
+      "skill": "kumichem-aso-gapmer",
+      "prompt": "Please help me design RNase H gapmer ASOs interactively using the complete installed ASO research workflow. My target gene is not yet chosen. My species is human. My sugar and backbone chemistry is not yet chosen; ask me to confirm these rather than assuming MOE or LNA.\n\nAs editable starting numbers, I am considering 100 initial candidates, specificity searches for 20 candidates, and five research recommendations. Confirm the transcript and isoforms, chemistry, model-supported dose and delivery, any inhibition goal, these counts and my credit budget before costly calls. Do not invent missing experimental conditions or raise the dose to force a result.\n\nFor a human target, assess both mature and precursor RNA with at most 3 total edits unless I choose otherwise. Return complete counts only, unless I explicitly ask to inspect hit details. Treat activity and toxicity as ranking or supporting evidence within their applicability domains.\n\nKeep the evidence and work locally. Deliver a complete PDF report, candidate table, full sequences, structures, figures and a review/repair record; provide Word if I request it. Explain unmet goals, distinguish exploratory recommendations from qualified leads, and record elapsed time, API calls, credits and measurable host tokens.",
+      "editable_fields": [
+        {
+          "label": "Target gene",
+          "value": "My target gene is not yet chosen"
+        },
+        {
+          "label": "Species",
+          "value": "human"
+        },
+        {
+          "label": "Chemistry",
+          "value": "My sugar and backbone chemistry is not yet chosen"
+        },
+        {
+          "label": "Initial candidates",
+          "value": "100 initial candidates"
+        },
+        {
+          "label": "Candidates to search",
+          "value": "20 candidates"
+        },
+        {
+          "label": "Recommendations",
+          "value": "five research recommendations"
+        },
+        {
+          "label": "Maximum total edits",
+          "value": "3 total edits"
+        }
+      ]
+    },
+    {
+      "id": "acceptance-settings",
+      "kind": "research",
+      "title": "Replay · ASO",
+      "skill": "kumichem-aso-gapmer",
+      "prompt": "Please reproduce the recorded human MAP4K1 LNA gapmer study using the installed complete ASO workflow. Use RefSeq NM_007181.6 and 16-nucleotide gapmers with LNA wings of three nucleotides, a ten-nucleotide DNA gap, and phosphorothioate linkages throughout. Generate 40 initial candidates, search 15 against both human mature and precursor RNA with at most 3 total edits, exclude intended Ensembl gene ENSG00000104814, and aim for five exploratory recommendations.\n\nThe recorded activity setting was 200 nM, delivery category Other, and 50-nucleotide RNA flanks. Other represents missing delivery metadata, not a recommended protocol. The research inhibition goal was above 60 percent, not a guarantee. Do not increase the dose, relax criteria, or invent applicability to achieve it.\n\nUse exact interval counting and return complete verified counts without alignment records unless I explicitly request details. Preserve the original scientific evidence and versions; identify any incompatibility. Deliver the complete PDF, full sequences, candidate table, structures, figures, raw evidence and review record. Keep unmet goals visible and record time, API calls, credits and measurable host tokens.",
+      "editable_fields": [
+        {
+          "label": "Target gene",
+          "value": "MAP4K1"
+        },
+        {
+          "label": "Reference accession",
+          "value": "NM_007181.6"
+        },
+        {
+          "label": "Chemistry",
+          "value": "LNA wings of three nucleotides"
+        },
+        {
+          "label": "Initial candidates",
+          "value": "40 initial candidates"
+        },
+        {
+          "label": "Candidates to search",
+          "value": "15 against"
+        },
+        {
+          "label": "Search tolerance",
+          "value": "3 total edits"
+        },
+        {
+          "label": "Model dose",
+          "value": "200 nM"
+        },
+        {
+          "label": "Inhibition research goal",
+          "value": "above 60 percent"
+        }
+      ]
+    },
+    {
+      "id": "structure-only",
+      "kind": "tool",
+      "title": "RNA structure · ViennaRNA",
+      "skill": "kumichem-rna-structure",
+      "prompt": "Please fold these two RNA sequences, each written from 5-prime to 3-prime: GGGAAACCC and GCGCUUCGCC. Name them rna_1 and rna_2. Use ViennaRNA and report each actual secondary structure and folding free energy separately. Save the complete evidence and explain that these are unmodified-RNA predictions, not measured structures. Do not start a complete research study.",
+      "tool": "rna_structure",
+      "editable_fields": [
+        {
+          "label": "First RNA sequence",
+          "value": "GGGAAACCC"
+        },
+        {
+          "label": "Second RNA sequence",
+          "value": "GCGCUUCGCC"
+        },
+        {
+          "label": "Folding method",
+          "value": "ViennaRNA"
+        }
+      ]
+    },
+    {
+      "id": "search-only",
+      "kind": "tool",
+      "title": "Sequence search only",
+      "skill": "kumichem-sequence-search",
+      "prompt": "Please search the oligonucleotide AGCAGGTCATAGTGGT, written from 5-prime to 3-prime, against both the human GENCODE mature RNA and precursor RNA references. Allow at most 3 total edits, counting mismatches and gaps together. Treat MAP4K1, Ensembl gene Ensembl:ENSG00000104814, as the intended target and exclude its matching transcripts from the off-target count; do not add any other intended accession. Use the standard indexed count-only search and call this query map4k1_example. Return the complete complementary match counts for each library, without alignment records. Explain that potential complementary matches do not prove biological off-target activity.",
+      "tool": "sequence_search",
+      "editable_fields": [
+        {
+          "label": "Oligonucleotide sequence",
+          "value": "AGCAGGTCATAGTGGT"
+        },
+        {
+          "label": "Reference species and libraries",
+          "value": "human GENCODE mature RNA and precursor RNA"
+        },
+        {
+          "label": "Maximum total edits",
+          "value": "3 total edits"
+        },
+        {
+          "label": "Intended gene",
+          "value": "Ensembl:ENSG00000104814"
+        }
+      ]
+    },
+    {
+      "id": "seed-exact-search",
+      "kind": "tool",
+      "title": "Sequence search · exact guide segment",
+      "tool": "sirna_specificity",
+      "skill": "kumichem-sequence-search",
+      "prompt": "Please search the 7-nucleotide RNA seed AUUCCUU, written from 5-prime to 3-prime, against human RefSeq RNA. Call it seed_2_8. Use zero mismatches and no gaps; do not expand the search to nonzero edits for this short sequence. Exclude intended TTR matches, including accession NM_000371.4. Return complementary off-target counts only, without individual hits. This is an editable seed example, not a complete siRNA or an experimentally validated off-target result.",
+      "editable_fields": [
+        {
+          "label": "Seed sequence",
+          "value": "AUUCCUU"
+        },
+        {
+          "label": "Reference species",
+          "value": "human"
+        },
+        {
+          "label": "Search tolerance",
+          "value": "zero mismatches and no gaps"
+        },
+        {
+          "label": "Intended gene",
+          "value": "TTR"
+        },
+        {
+          "label": "Intended accession",
+          "value": "NM_000371.4"
+        }
+      ]
+    },
+    {
+      "id": "activity-only",
+      "kind": "tool",
+      "title": "ASO activity for supplied designs",
+      "skill": "kumichem-aso-activity",
+      "prompt": "Please predict RNase H gapmer activity for the 16-nucleotide ASO AGCAGGTCATAGTGGT, written from 5-prime to 3-prime, and name it ASO_0000101_16. Use LNA at the first three and last three nucleotides, a central ten-nucleotide DNA gap, and phosphorothioate linkages throughout. The target gene is human MAP4K1.\n\nUse this RNA context, also from 5-prime to 3-prime: CCCAGGGAUGGACGUCGUGGACCCUGACAUUUUCAAUAGAGACCCCCGGGACCACUAUGACCUGCUACAGCGGCUGGGUGGCGGCACGUAUGGGGAAGUCUUUAAGGCUCGAGACA.\n\nFor this recorded computational example, use 200 nM and the model delivery category Other. Other means the delivery metadata is unspecified, not a recommended experimental delivery protocol. Leave the cell line unspecified. Check the model-supported dose and chemistry before running; do not change them or raise the dose to reach a target. Return the activity prediction with its applicability limits, save the evidence, and do not run a full ASO-design study.",
+      "tool": "aso_activity",
+      "editable_fields": [
+        {
+          "label": "ASO sequence",
+          "value": "AGCAGGTCATAGTGGT"
+        },
+        {
+          "label": "Sugar pattern",
+          "value": "LNA at the first three and last three nucleotides"
+        },
+        {
+          "label": "Gap length",
+          "value": "ten-nucleotide DNA gap"
+        },
+        {
+          "label": "Backbone",
+          "value": "phosphorothioate linkages throughout"
+        },
+        {
+          "label": "Target gene",
+          "value": "human MAP4K1"
+        },
+        {
+          "label": "RNA context",
+          "value": "CCCAGGGAUGGACGUCGUGGACCCUGACAUUUUCAAUAGAGACCCCCGGGACCACUAUGACCUGCUACAGCGGCUGGGUGGCGGCACGUAUGGGGAAGUCUUUAAGGCUCGAGACA"
+        },
+        {
+          "label": "Model dose",
+          "value": "200 nM"
+        },
+        {
+          "label": "Model delivery category",
+          "value": "Other"
+        }
+      ]
+    },
+    {
+      "id": "structure-rnafm",
+      "kind": "tool",
+      "title": "RNA structure · RNA-FM",
+      "tool": "rna_structure",
+      "skill": "kumichem-rna-structure",
+      "prompt": "Please predict the secondary structure of RNA GGGAAACCC, written from 5-prime to 3-prime, using RNA-FM. Name the sequence rna_example. Save the actual prediction and explain its model limits. Do not describe this learned structure as a thermodynamic free-energy calculation or an RNA 3D structure. If I replace the sequence, check the supported input length before calling the model.",
+      "editable_fields": [
+        {
+          "label": "RNA sequence",
+          "value": "GGGAAACCC"
+        },
+        {
+          "label": "Structure method",
+          "value": "RNA-FM"
+        }
+      ]
+    },
+    {
+      "id": "binding-energy",
+      "kind": "tool",
+      "title": "RNA binding energy",
+      "tool": "rnahybrid_energy_batch",
+      "skill": "kumichem-aso-gapmer",
+      "prompt": "Please calculate the unmodified-RNA binding energy for the oligonucleotide AGCAGGTCATAGTGGT against the RNA target context below. Both sequences are written from 5-prime to 3-prime; convert DNA T to RNA U when required by the tool.\n\nTarget RNA: CCCAGGGAUGGACGUCGUGGACCCUGACAUUUUCAAUAGAGACCCCCGGGACCACUAUGACCUGCUACAGCGGCUGGGUGGCGGCACGUAUGGGGAAGUCUUUAAGGCUCGAGACA.\n\nUse RNAhybrid with its human 3-prime UTR background setting. Return the actual energy and save the evidence. Do not interpret this as modified-chemistry melting temperature or inhibition, and do not start a design study.",
+      "editable_fields": [
+        {
+          "label": "Query sequence",
+          "value": "AGCAGGTCATAGTGGT"
+        },
+        {
+          "label": "Target RNA",
+          "value": "CCCAGGGAUGGACGUCGUGGACCCUGACAUUUUCAAUAGAGACCCCCGGGACCACUAUGACCUGCUACAGCGGCUGGGUGGCGGCACGUAUGGGGAAGUCUUUAAGGCUCGAGACA"
+        },
+        {
+          "label": "Background setting",
+          "value": "human 3-prime UTR background"
+        }
+      ]
+    },
+    {
+      "id": "binding-sites",
+      "kind": "tool",
+      "title": "RNA binding sites",
+      "tool": "rnahybrid_predict",
+      "skill": "kumichem-aso-gapmer",
+      "prompt": "Please find RNAhybrid binding sites for the oligonucleotide AGCAGGTCATAGTGGT on the RNA target CCCAGGGAUGGACGUCGUGGACCCUGACAUUUUCAAUAGAGACCCCCGGGACCACUAUGACCUGCUACAGCGGCUGGGUGGCGGCACGUAUGGGGAAGUCUUUAAGGCUCGAGACA. Read both sequences from 5-prime to 3-prime and convert T to U if needed. Use the human 3-prime UTR background setting and return at most 5 binding sites, including their positions and actual energies. Save the full evidence and keep these unmodified-sequence predictions separate from measured activity or chemically modified melting temperature.",
+      "editable_fields": [
+        {
+          "label": "Query sequence",
+          "value": "AGCAGGTCATAGTGGT"
+        },
+        {
+          "label": "Target RNA",
+          "value": "CCCAGGGAUGGACGUCGUGGACCCUGACAUUUUCAAUAGAGACCCCCGGGACCACUAUGACCUGCUACAGCGGCUGGGUGGCGGCACGUAUGGGGAAGUCUUUAAGGCUCGAGACA"
+        },
+        {
+          "label": "Maximum sites",
+          "value": "5 binding sites"
+        },
+        {
+          "label": "Background setting",
+          "value": "human 3-prime UTR background"
+        }
+      ]
+    },
+    {
+      "id": "reactivity-only",
+      "kind": "tool",
+      "title": "RNA reactivity prediction",
+      "tool": "rna_reactivity",
+      "skill": "kumichem-aso-gapmer",
+      "prompt": "Please predict chemical-mapping reactivity for the RNA sequence GGGAAACCC, written from 5-prime to 3-prime, and name it rna_example. Use RibonanzaNet with flip augmentation enabled. Report the 2A3 and DMS predictions separately and save all per-base values. Explain that reactivity is an accessibility proxy, not a measured assay or calibrated base-pair probability. Do not run a complete design workflow.",
+      "editable_fields": [
+        {
+          "label": "RNA sequence",
+          "value": "GGGAAACCC"
+        },
+        {
+          "label": "Augmentation setting",
+          "value": "flip augmentation enabled"
+        }
+      ]
+    },
+    {
+      "id": "toxicity-only",
+      "kind": "tool",
+      "title": "Oligonucleotide toxicity",
+      "tool": "oligo_toxicity_batch",
+      "skill": "kumichem-aso-gapmer",
+      "prompt": "Please evaluate the LNA neurotoxicity assay score for the 16-nucleotide gapmer AGCAGGTCATAGTGGT, written from 5-prime to 3-prime, and name it lna_variant. Its first three and last three nucleotides are LNA sugars, its central ten nucleotides are DNA, and every internucleotide linkage is phosphorothioate. Construct the required chemical notation internally from this description; do not ask me to write a chemical-format payload.\n\nShow the strongest contributing descriptor and one reference neighbour. Do not generate additional chemical variants or an extra agent prompt. Explain the actual assay units and score direction from the current model evidence. Treat this result as ranking evidence within the supported chemistry, not an absolute safety threshold or a prediction of ASO activity.",
+      "editable_fields": [
+        {
+          "label": "Sequence",
+          "value": "AGCAGGTCATAGTGGT"
+        },
+        {
+          "label": "Sugar pattern",
+          "value": "first three and last three nucleotides are LNA"
+        },
+        {
+          "label": "DNA gap",
+          "value": "central ten nucleotides are DNA"
+        },
+        {
+          "label": "Backbone",
+          "value": "every internucleotide linkage is phosphorothioate"
+        },
+        {
+          "label": "Assay",
+          "value": "LNA neurotoxicity"
+        },
+        {
+          "label": "Evidence detail",
+          "value": "one reference neighbour"
+        }
+      ]
+    },
+    {
+      "id": "transcript-only",
+      "kind": "tool",
+      "title": "Retrieve an RNA transcript",
+      "tool": "rna_transcript",
+      "skill": "kumichem-aso-gapmer",
+      "prompt": "Please retrieve the RefSeq RNA transcript for human MAP4K1. Return the resolved accession with its version, the sequence length, and a downloadable complete FASTA sequence. If there is an important isoform ambiguity, explain it rather than silently choosing an unrelated transcript. This is sequence retrieval only; do not start ASO design.",
+      "editable_fields": [
+        {
+          "label": "Target gene",
+          "value": "MAP4K1"
+        },
+        {
+          "label": "Species",
+          "value": "human"
+        }
+      ]
+    },
+    {
+      "id": "gene-only",
+      "kind": "tool",
+      "title": "Gene annotation",
+      "tool": "ensembl_gene",
+      "skill": "kumichem-aso-gapmer",
+      "prompt": "Please retrieve Ensembl annotation for the human gene MAP4K1 on the GRCh38 reference assembly. Summarize the gene, transcript and exon information and save the complete annotation evidence. Do not design candidates or treat genomic coordinates as transcript coordinates without mapping them.",
+      "editable_fields": [
+        {
+          "label": "Target gene",
+          "value": "MAP4K1"
+        },
+        {
+          "label": "Reference assembly",
+          "value": "GRCh38"
+        }
+      ]
+    },
+    {
+      "id": "literature-only",
+      "kind": "tool",
+      "title": "Biomedical literature search",
+      "tool": "literature_search",
+      "skill": "kumichem-aso-gapmer",
+      "prompt": "Please search Europe PMC using the phrase “LNA gapmer antisense oligonucleotide” and return up to 5 papers. Show titles, publication years and available identifiers, with enough context to judge relevance. Save the search evidence, but do not claim that a title alone proves a mechanism and do not start an ASO-design study.",
+      "editable_fields": [
+        {
+          "label": "Literature source",
+          "value": "Europe PMC"
+        },
+        {
+          "label": "Search phrase",
+          "value": "LNA gapmer antisense oligonucleotide"
+        },
+        {
+          "label": "Number of papers",
+          "value": "5 papers"
+        }
+      ]
+    },
+    {
+      "id": "web-only",
+      "kind": "tool",
+      "title": "Public web search",
+      "tool": "web_search",
+      "skill": "kumichem-aso-gapmer",
+      "prompt": "For my oligonucleotide research, please search public webpages using the phrase “LNA gapmer antisense oligonucleotide”. Return up to 3 results in English, with their titles and source links. Save the evidence and explain any retrieval failure. This is a supporting scientific web search, not a full research or design task.",
+      "editable_fields": [
+        {
+          "label": "Search phrase",
+          "value": "LNA gapmer antisense oligonucleotide"
+        },
+        {
+          "label": "Number of results",
+          "value": "3 results"
+        },
+        {
+          "label": "Language",
+          "value": "English"
+        }
+      ]
+    },
+    {
+      "id": "paper-pdf-only",
+      "kind": "tool",
+      "title": "Retrieve a paper PDF",
+      "tool": "paper_pdf",
+      "skill": "kumichem-aso-gapmer",
+      "prompt": "As supporting literature for my oligonucleotide research, please retrieve the available open-access PDF for PubMed Central article PMC9221153. Save the actual downloadable PDF and identify its source. If the paper is unavailable, report that; do not substitute a different article or pretend an abstract is the complete paper.",
+      "editable_fields": [
+        {
+          "label": "Article accession",
+          "value": "PMC9221153"
+        }
+      ]
+    },
+    {
+      "id": "paper-supplements-only",
+      "kind": "tool",
+      "title": "Retrieve paper supplements",
+      "tool": "paper_supplements",
+      "skill": "kumichem-aso-gapmer",
+      "prompt": "For my oligonucleotide research, please retrieve available publisher supplementary files for the article with DOI 10.1089/nat.2021.0071. Identify the source and save the actual downloadable attachments. If there are no accessible supplements, explain that without fabricating a file or treating the abstract as supplementary data.",
+      "editable_fields": [
+        {
+          "label": "Article DOI",
+          "value": "10.1089/nat.2021.0071"
+        }
+      ]
+    },
+    {
+      "id": "sirna-interactive",
+      "kind": "research",
+      "title": "Interactive · siRNA",
+      "skill": "kumichem-sirna-research",
+      "prompt": "Please help me design five exploratory siRNAs targeting human TTR using the complete installed siRNA workflow. TTR is only an editable example. Discuss and confirm the transcript and isoforms, duplex length, overhang, rule thresholds, intended-target exclusions, candidate counts and credit budget before starting.\n\nUse the supported rule-based tools without a retired activity model. Evaluate full-guide specificity separately from exact short-seed complementarity, return complete counts rather than hit lists, and preserve real sequence directions and transcript coordinates.\n\nSave evidence locally and deliver a complete PDF, full candidate sequences, table, structure and reactivity evidence where applicable, figures and a review/repair record. Explain missing or unsupported evidence honestly, and record time, API calls, credits and measurable host tokens.",
+      "editable_fields": [
+        {
+          "label": "Target gene",
+          "value": "TTR"
+        },
+        {
+          "label": "Species",
+          "value": "human"
+        },
+        {
+          "label": "Recommendations",
+          "value": "five exploratory siRNAs"
+        }
+      ]
+    },
+    {
+      "id": "sirna-replay",
+      "kind": "research",
+      "title": "Replay · siRNA",
+      "skill": "kumichem-sirna-research",
+      "prompt": "Please reproduce the recorded human TTR siRNA study in a fresh local run using the installed complete siRNA workflow. Obtain its baseline evidence and freeze the original candidate-generation method, screening parameters, sequence directions, references and model versions before calculating. Do not guess missing settings or use a retired activity model.\n\nRecompute supported scientific evidence and compare candidate sequences, coordinates, counts and numerical results with the baseline. Keep unavailable or incompatible historical components explicit rather than claiming identical results. Use counts only unless I request individual hits. Deliver the complete PDF, full sequences, candidate table, figures, evidence, comparison and review record, with measured time, API calls, credits and available host-token usage.",
+      "editable_fields": [
+        {
+          "label": "Target gene",
+          "value": "TTR"
+        },
+        {
+          "label": "Species",
+          "value": "human"
+        },
+        {
+          "label": "Baseline choice",
+          "value": "the recorded human TTR siRNA study"
+        }
+      ]
+    },
+    {
+      "id": "mrna-interactive",
+      "kind": "research",
+      "title": "Interactive · mRNA",
+      "skill": "kumichem-mrna-research",
+      "prompt": "Please help me design coding mRNA for human hEPO using the complete installed mRNA workflow. hEPO is an editable example. Use the independent synonymous optimizer and never LinearDesign. Confirm the transcript accession, complete coding sequence and protein, documented organism codon counts, desired chemistry, sequence constraints, candidate count and search budget with me before computing.\n\nUse actual RNA folding feedback, preserve exact protein translation and the terminal stop, and report every unmet objective. Distinguish unmodified-RNA calculations from any proposed modified-base chemistry; do not infer modified-base efficacy or authorization for optional model weights.\n\nKeep the evidence locally. Deliver a complete PDF, complete WT and candidate sequences, mutation table, metrics, runnable plotting code, figures, raw evidence and a review/repair record. Record time, API calls, credits and measurable host tokens.",
+      "editable_fields": [
+        {
+          "label": "Target protein",
+          "value": "hEPO"
+        },
+        {
+          "label": "Species",
+          "value": "human"
+        },
+        {
+          "label": "Candidate and search budget",
+          "value": "candidate count and search budget"
+        },
+        {
+          "label": "Chemistry",
+          "value": "desired chemistry"
+        }
+      ]
+    },
+    {
+      "id": "mrna-replay",
+      "kind": "research",
+      "title": "Replay · mRNA",
+      "skill": "kumichem-mrna-research",
+      "prompt": "Please compare the recorded hEPO mRNA study with a fresh independent-method local study using the installed mRNA workflow. Do not use LinearDesign. Freeze the verified CDS and protein, reference codon counts, search seed, objectives, budgets and folding versions before calculating. If the historical baseline used a different generator, report the method change and do not claim identical replay. Recompute all final sequence metrics and structures, compare them with baseline evidence, and deliver a complete PDF, full sequences, mutation table, figures, source and review record.",
+      "editable_fields": [
+        {
+          "label": "Target protein",
+          "value": "hEPO"
+        },
+        {
+          "label": "Baseline choice",
+          "value": "the recorded hEPO mRNA study"
+        }
+      ]
+    },
+    {
+      "id": "sirna-candidates",
+      "kind": "tool",
+      "title": "siRNA candidate design",
+      "skill": "kumichem-sirna-candidates",
+      "prompt": "Please generate siDirect candidate evidence for this human RNA target window, written from 5-prime to 3-prime: GUGGAAAUAGACACCAAAUCUUA. Name the input example. Use the rule combination Ui-Tei OR both Reynolds and Amarzguioui, also called UorRA, and return at most 20 candidates. Run sequence rules only; do not perform an additional RefSeq specificity search. Explain strand directions and keep rule scores separate from learned or experimentally measured activity. This is a short target window, not the full transcript or a complete siRNA study.",
+      "tool": "sirna_candidates",
+      "editable_fields": [
+        {
+          "label": "Target RNA window",
+          "value": "GUGGAAAUAGACACCAAAUCUUA"
+        },
+        {
+          "label": "Rule combination",
+          "value": "Ui-Tei OR both Reynolds and Amarzguioui"
+        },
+        {
+          "label": "Maximum candidates",
+          "value": "20 candidates"
+        },
+        {
+          "label": "Specificity setting",
+          "value": "do not perform an additional RefSeq specificity search"
+        }
+      ]
+    },
+    {
+      "id": "mrna-optimize",
+      "kind": "tool",
+      "title": "mRNA CDS optimization",
+      "skill": "kumichem-mrna-cds-optimize",
+      "prompt": "Please optimize the complete coding DNA sequence ATGAATGATACAGAAGCTATTTAA, which encodes the protein MNDTEAI plus a terminal stop. Name the input example. Use the independent synonymous optimizer, not LinearDesign, and preserve the start, stop and exact protein translation.\n\nThis is a small demonstration, not a real human codon-usage study: assign a count of 1 to every synonymous codon for every amino acid in this protein, and label that reference as a synthetic equal-count demonstration. For a real organism study I would replace this with documented reference counts; do not invent biological weights.\n\nUse random seed 17 and 24 search iterations per profile. Generate the structure-priority, balanced and sequence-purity profiles, use real RNA folding feedback, and report any unmet sequence objectives. Save the complete sequences and numerical evidence. Do not claim modified-base calibration or start a complete mRNA report.",
+      "tool": "mrna_optimize",
+      "editable_fields": [
+        {
+          "label": "Coding sequence",
+          "value": "ATGAATGATACAGAAGCTATTTAA"
+        },
+        {
+          "label": "Encoded protein",
+          "value": "MNDTEAI"
+        },
+        {
+          "label": "Codon-count reference",
+          "value": "synthetic equal-count demonstration"
+        },
+        {
+          "label": "Demonstration count",
+          "value": "a count of 1"
+        },
+        {
+          "label": "Random seed",
+          "value": "17"
+        },
+        {
+          "label": "Search budget",
+          "value": "24 search iterations"
+        },
+        {
+          "label": "Profiles",
+          "value": "structure-priority, balanced and sequence-purity"
+        }
+      ]
+    },
+    {
+      "id": "refseq-specificity",
+      "kind": "tool",
+      "title": "RefSeq RNA specificity · mismatches only",
+      "skill": "kumichem-sequence-search",
+      "prompt": "Please search the siRNA guide ACUUUGACCAUCAGAGGAC, written from 5-prime to 3-prime, against human RefSeq RNA with at most 3 substitutions and no gaps. Name it TTR_guide. Exclude intended TTR matches, including accession NM_000371.4, and return complete complementary off-target counts only. Do not return individual hits or call these counts measured biological off-target activity.",
+      "tool": "sirna_specificity",
+      "editable_fields": [
+        {
+          "label": "Guide sequence",
+          "value": "ACUUUGACCAUCAGAGGAC"
+        },
+        {
+          "label": "Mismatch limit",
+          "value": "3 substitutions and no gaps"
+        },
+        {
+          "label": "Reference species",
+          "value": "human"
+        },
+        {
+          "label": "Intended gene",
+          "value": "TTR"
+        },
+        {
+          "label": "Intended accession",
+          "value": "NM_000371.4"
+        }
+      ]
+    }
+  ]
+}

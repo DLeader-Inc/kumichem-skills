@@ -1,0 +1,25 @@
+# License scope
+
+This distribution has two licenses. It is not uniformly MIT.
+
+* Single-tool Skills, Python clients, helper code, installers, CSS, public
+  integration documentation and examples: MIT, except third-party material.
+* In kumichem-aso-gapmer, kumichem-sirna-research and kumichem-mrna-research:
+  SKILL.md, Markdown files under references/, agents/*.yaml and
+  assets/agent-queries.json: CC BY-NC 4.0. This includes complete research
+  methods, replay instructions and historical template snapshots. Commercial
+  use of these materials needs a separate grant from DLeader.
+* Python code in those three folders remains MIT. Third-party software and
+  model weights retain their own licenses; this repository does not include
+  or relicense the cloud inference services or weights.
+
+Read licensing.json at the repository root, or package_manifest.json inside an
+individual Skill, for the exact file mapping. API credits purchase
+computation, not a commercial license to the noncommercial template materials.
+Hosted services have their separate service terms and account permissions.
+Licenses apply to these distributed materials, not automatically to users'
+input data or generated scientific results. Scientific outputs still require
+validation; this license statement is not a patent or clinical clearance.
+
+CC BY-NC terms: https://creativecommons.org/licenses/by-nc/4.0/
+Commercial template licensing: https://www.dleader.co.jp/

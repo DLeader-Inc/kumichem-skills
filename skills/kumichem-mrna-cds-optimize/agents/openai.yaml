@@ -1,0 +1,4 @@
+interface:
+  display_name: "mRNA scientific tool"
+  short_description: "Batch scientific calls with explicit evidence limits"
+  default_prompt: "Use $kumichem-mrna-cds-optimize to evaluate my supplied inputs."

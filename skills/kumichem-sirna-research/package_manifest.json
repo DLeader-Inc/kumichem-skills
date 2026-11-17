@@ -1,0 +1,79 @@
+{
+  "version": "2.9.1",
+  "skill": "kumichem-sirna-research",
+  "files": {
+    "LICENSE": "538dcea13785181b16ca43e72c1e76621781ff5009bb0121015a53db0eb0966e",
+    "LICENSES/CC-BY-NC-4.0.txt": "cc97a2c4ff7723a1f25179dc7c18f676fa84191bbb36ea7d0061acaf3c102559",
+    "LICENSES/MIT.txt": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
+    "SKILL.md": "ef35e79f762618bea612f5b46f89f2f8a5a5312a3a606f89c372ba30a908cdb3",
+    "agents/openai.yaml": "ddd6da58852ce8a652dc16b90f25e1ad97ab112d98e7ee1f83fe9fc8d5c1ebc7",
+    "assets/agent-queries.json": "4651d6c0b069875541522209763d22faa43ddf70a76c3b75354f3533510ea41c",
+    "assets/replay-profile.json": "a81c52a43318e2dcbf7e2a43e752f2f4d7a90a4822ff2918b6a204b2e5f22dd8",
+    "assets/report.css": "0671bd93bd8b51c08f5eb4d5626fc0514daa791fba2eb3f356624e529bb8ed91",
+    "assets/sirna_candidates.json": "14e5f2825a42a6e370b65620486f94215e91e2b2f9bd615676ac722d5b44ddfe",
+    "references/api.md": "24dbb7e9993b490e0c9638bcffc72bef8376e3615007f197db7abc166d97e91e",
+    "references/helpers.md": "51a49519451b3c7fd9f52fb1f5289255198213438e7f8df1cfbd8f147b4197a5",
+    "references/interactive-extensions.md": "c6f79d19c899220ebcf4fe3434b4ba39f126d380828844b3388e6c20c1a6782b",
+    "references/natural-language-examples.md": "ab9cd8e410f4ffe3ebe117ed6a5a355edd2ba646ece7350cf21d984dae2a0ac7",
+    "references/prediction-directions.md": "93aa6f44323e40df8c0278185806257ec146a4af2336fa7a9cc789044aac6ade",
+    "references/production-template.md": "2c68c8230e9d4ca080f55c574a390b7dc2f935fbab00773d11ac0969dc4123a9",
+    "references/replay.md": "c982534286c535aace8407a88e55201b9b3ca12a3e9a752ae926b8ed2dc2d471",
+    "references/report-formats.md": "9449696d8108f3b8f1d1138052a19a6a437f820f88995e8ff85dd59fa06f26d0",
+    "references/report-presentation.md": "ce7fa36085fd8316bf8ca451e04866eafc973ef8c9e4be70cb39c82a628446ec",
+    "references/research-template.md": "c1807a0b42cb1e06804f60d971ba78a8e26a1f749719ee99a898f30b1566d495",
+    "references/source-provenance.json": "7f8514e7143157a99e86d0a8e2a75c23f5ca36471a81558dd0f9076360917864",
+    "references/tool.md": "5430f2629442bcca44b881b2507cafd82359c8c11c249e8e4aecd8d6f15cbeb7",
+    "references/updates.md": "a61527039cef03db2b70ab8d857ea8bddb77e1a50331a424831682563a250497",
+    "scripts/client.py": "39de9c91979f2b82b3e82584e3e009ba048995ce72284a41db3926f96ff095b3",
+    "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
+    "scripts/frozen/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "scripts/frozen/sequence.py": "52ccaedacae13706ab34a6d9fb60d67ebf9132f865e23b16825826f8310a4cf5",
+    "scripts/maintenance.py": "24c13d57ed093fceb1336beef3eb834991e13e321cd51091bd1c238e091a161c",
+    "scripts/render_report.py": "beb32ef9468da23e9276301d7a628ad4316e7ef8688a4c5314d51926cc021ba8",
+    "scripts/report_checks.py": "c0556df335e7f02accb8a800af5dd36e22760f396acf66fdd0c4b9904a30b7f7",
+    "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",
+    "scripts/rna_research.py": "50149ff59559d06412a7ce6b79dc974c75f815388f86a9c88c3c1b6fb94ac7ca",
+    "scripts/suite_installer.py": "3d336cad6700f9b06d768cc7c96af694ad52df78c492f74930ab03f3929ef151"
+  },
+  "runtime_dependencies": [
+    "Python 3.10+ standard library",
+    "Private Auth0-account API key"
+  ],
+  "requires": {
+    "discovery_protocol": 1,
+    "tools": {
+      "sirna_candidates": "1.0.0",
+      "rna_structure": "1.0.0",
+      "rna_reactivity": "1.0.0",
+      "rna_transcript": "1.0.0",
+      "literature_search": "1.0.0",
+      "sirna_specificity": "1.0.0"
+    }
+  },
+  "template": {
+    "id": "sirna-research",
+    "version": "1.0.0",
+    "path": "references/research-template.md",
+    "sha256": "c1807a0b42cb1e06804f60d971ba78a8e26a1f749719ee99a898f30b1566d495"
+  },
+  "licensing": {
+    "default": "MIT",
+    "overrides": {
+      "SKILL.md": "CC-BY-NC-4.0",
+      "agents/openai.yaml": "CC-BY-NC-4.0",
+      "assets/agent-queries.json": "CC-BY-NC-4.0",
+      "references/api.md": "CC-BY-NC-4.0",
+      "references/helpers.md": "CC-BY-NC-4.0",
+      "references/interactive-extensions.md": "CC-BY-NC-4.0",
+      "references/natural-language-examples.md": "CC-BY-NC-4.0",
+      "references/prediction-directions.md": "CC-BY-NC-4.0",
+      "references/production-template.md": "CC-BY-NC-4.0",
+      "references/replay.md": "CC-BY-NC-4.0",
+      "references/report-formats.md": "CC-BY-NC-4.0",
+      "references/report-presentation.md": "CC-BY-NC-4.0",
+      "references/research-template.md": "CC-BY-NC-4.0",
+      "references/tool.md": "CC-BY-NC-4.0",
+      "references/updates.md": "CC-BY-NC-4.0"
+    }
+  }
+}

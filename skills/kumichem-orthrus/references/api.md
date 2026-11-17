@@ -1,0 +1,26 @@
+# API use
+
+All commands below are for the host agent, not instructions the researcher must type. Substitute the actual installed Skill and a private run directory. Use the user’s private credentials JSON; never put its key in a command or prompt.
+
+1. `python3 <skill>/scripts/client.py --run <run> --config <private-json> prepare`
+2. Inspect `schema orthrus`; confirm availability, supported input and scientific scope.
+3. Create/recover `session "Orthrus mature mRNA features"`.
+4. Write the scientific request locally and `quote orthrus <request.json>`.
+5. `submit orthrus <request.json> --operation <stable-operation-name>`.
+6. `resume <stable-operation-name>` until terminal. Full evidence stays on disk; the console result is concise.
+7. Interpret the evidence and `finish` after task/report review.
+
+## Complete request example
+
+```json
+{
+  "items": [
+    {
+      "id": "example",
+      "sequence": "AAUAUGGCCGAAUAAUUU"
+    }
+  ]
+}
+```
+
+This example is editable; it is not a required target or research scope.

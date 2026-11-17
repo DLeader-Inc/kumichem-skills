@@ -1,0 +1,11 @@
+{
+  "items": [
+    {
+      "id": "example",
+      "sequence": "GUGGAAAUAGACACCAAAUCUUA",
+      "specificity_search": false,
+      "combined_rule": "UorRA",
+      "max_results": 20
+    }
+  ]
+}

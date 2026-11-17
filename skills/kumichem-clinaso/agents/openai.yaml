@@ -1,0 +1,3 @@
+interface:
+  display_name: "ClinASO supplemental evidence"
+  short_description: "RNase H, SNP and supplied-ortholog gapmer annotations"

@@ -1,0 +1,32 @@
+{
+  "version": "2.9.1",
+  "skill": "kumichem-oligo-design",
+  "files": {
+    "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
+    "SKILL.md": "e8314f4d730422f7457ff65e85b503bf13a833b9082bbe4b241d1df0838ea848",
+    "assets/example.json": "b83ebfd0a32c7a92bc115614527e4d93b7ea8ee90a13c36e23f5d22aabee7a50",
+    "references/api.md": "24dbb7e9993b490e0c9638bcffc72bef8376e3615007f197db7abc166d97e91e",
+    "references/examples.md": "1a18a7b422f27faaa2495ce49399ef81440c5ffbf7050ca9f54b6f80f9cdc219",
+    "scripts/client.py": "39de9c91979f2b82b3e82584e3e009ba048995ce72284a41db3926f96ff095b3",
+    "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
+    "scripts/maintenance.py": "24c13d57ed093fceb1336beef3eb834991e13e321cd51091bd1c238e091a161c",
+    "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",
+    "scripts/sequence_core.py": "41925ccb98cb1e02b45f5fd2a95e93e5c91f9f6ac61aa909a8d73ccaacdd67ff",
+    "scripts/suite_installer.py": "3d336cad6700f9b06d768cc7c96af694ad52df78c492f74930ab03f3929ef151"
+  },
+  "runtime_dependencies": [
+    "Python 3.10+ standard library",
+    "Private Auth0-account API key"
+  ],
+  "requires": {
+    "discovery_protocol": 1,
+    "tools": {
+      "oligo_design": "1.0.0",
+      "complementarity_scan": "1.0.0"
+    }
+  },
+  "licensing": {
+    "default": "MIT",
+    "overrides": {}
+  }
+}

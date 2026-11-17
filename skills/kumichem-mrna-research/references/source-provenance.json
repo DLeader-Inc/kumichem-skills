@@ -1,0 +1,17 @@
+{
+  "source_commit": "d46c35f1ca0792c9ee31bda6e9e03107d3cf4e8a",
+  "template_title": "mRNA Design",
+  "prompt_sha256": "f701208065a25532a1523840b3ba124ce6ffeecc2d1c491adac830481e8ded3d",
+  "bound_session": "f62ee1a7-550f-485f-8a63-9cf31901e7ea",
+  "readback": "AWSbio8001 MongoDB prompt matched build snapshot; read-only check",
+  "helper_scope": "portable deterministic arithmetic and formatting; not old Agent runtime",
+  "extracted_checks": {
+    "source": "dleader_agent/report_delivery.py",
+    "source_sha256": "1f4b837ad0676cf2dbe0400770fc4356c6dd66066690278a4dd9717b60359cea",
+    "adaptation": "same evidence/finalization checks with local-only reference formatting; no server import",
+    "arithmetic_audit_source_sha256": "d2a565dab44bb2a4856042ed9eae0864b0b4bf2b85ab017f066ba93f87ce1651"
+  },
+  "historical_snapshot": "references/production-template-historical.md",
+  "active_method": "kumichem_synonymous_search_v1",
+  "adaptation": "Removed mandatory LinearDesign generator; original study goals retained with independent bounded synonymous search and seqfold 0.10.2"
+}

@@ -1,0 +1,34 @@
+{
+  "wt_cds": "ATGAATGATACAGAAGCTATTTAA",
+  "protein_sequence": "MNDTEAI",
+  "codon_usage_source": "Toy equal-count table for syntax demonstration only; replace with documented organism counts",
+  "codon_counts": {
+    "ATT": 1,
+    "ATC": 1,
+    "ATA": 1,
+    "ATG": 1,
+    "ACT": 1,
+    "ACC": 1,
+    "ACA": 1,
+    "ACG": 1,
+    "AAT": 1,
+    "AAC": 1,
+    "GCT": 1,
+    "GCC": 1,
+    "GCA": 1,
+    "GCG": 1,
+    "GAT": 1,
+    "GAC": 1,
+    "GAA": 1,
+    "GAG": 1
+  },
+  "configuration": {
+    "seed": 17,
+    "iterations": 24,
+    "profiles": [
+      "structure",
+      "balanced",
+      "purity"
+    ]
+  }
+}

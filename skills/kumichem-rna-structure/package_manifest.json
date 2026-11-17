@@ -1,0 +1,40 @@
+{
+  "version": "2.9.1",
+  "skill": "kumichem-rna-structure",
+  "files": {
+    "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
+    "SKILL.md": "1731bba44d8a700057eeb2f07a8905bf7b31321afaaaf72e5deb4739679dbc40",
+    "agents/openai.yaml": "61b0315ba52718ea3993e86ccc1cabb6308ecd4c7a63951796a015b31a9791f6",
+    "assets/batch-vienna.json": "b8acfaeab35f6bbf78a58b17f00bcae907eb9ee1a9b5649529a208b5309139f0",
+    "assets/single-rnafm-window.json": "5ce0cea4ffc764733cc0f4d4ccd6e986982aed46d52c1594473fb275b04686c1",
+    "assets/single-vienna.json": "706c54a80038dfa57850b779ae1c1e01f7b7956eb09d1e98d096f30eb1c84dab",
+    "references/advanced-rna.md": "8160a42d9d610d7d9885ad13748759b1a055a8d9e5cf1da6b0482257006ab53b",
+    "references/api.md": "21bad67b03c537eca98bef9a11abc775b827f9dd98bd44a5057abe4116e73e3e",
+    "references/examples.md": "32c3a975e6e61775bd96de305a60d010a401304710a4dd4a01a06405a9b2507f",
+    "references/natural-language-examples.md": "0e0033b3e73b9db92681ea4cd85fb30b2008d53483624cb2aa000380c304c80f",
+    "references/prediction-directions.md": "93aa6f44323e40df8c0278185806257ec146a4af2336fa7a9cc789044aac6ade",
+    "references/provenance.json": "c5dd850179aa6963fda651eae31039bcb06640bc49d4a1f8355feeceda686fee",
+    "references/structure.md": "68ae3aa635abaac165590c0906aed57f073f2f2de1d8a0b8add8f5bca7e6961d",
+    "references/updates.md": "a61527039cef03db2b70ab8d857ea8bddb77e1a50331a424831682563a250497",
+    "scripts/client.py": "39de9c91979f2b82b3e82584e3e009ba048995ce72284a41db3926f96ff095b3",
+    "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
+    "scripts/maintenance.py": "24c13d57ed093fceb1336beef3eb834991e13e321cd51091bd1c238e091a161c",
+    "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",
+    "scripts/self_test.py": "3da779734603fbff37eb68cf8fc71a4c1e668d77c2564b5f6683ccea54c1b7f9",
+    "scripts/suite_installer.py": "3d336cad6700f9b06d768cc7c96af694ad52df78c492f74930ab03f3929ef151"
+  },
+  "runtime_dependencies": [
+    "Python 3.10+ standard library",
+    "Private Auth0-account API key"
+  ],
+  "requires": {
+    "discovery_protocol": 1,
+    "tools": {
+      "rna_structure": "1.0.0"
+    }
+  },
+  "licensing": {
+    "default": "MIT",
+    "overrides": {}
+  }
+}
