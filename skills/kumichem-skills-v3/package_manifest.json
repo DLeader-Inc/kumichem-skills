@@ -1,5 +1,5 @@
 {
-  "version": "2.9.1",
+  "version": "2.9.2",
   "skill": "kumichem-skills-v3",
   "files": {
     "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
@@ -9,9 +9,9 @@
     "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
     "scripts/kumichem_skills_v3/__init__.py": "b1c6d33958d42d6b510955ac9721b5ed09547343b493baff4044f9b101ddda08",
     "scripts/kumichem_skills_v3/client.py": "8d1831955914592d1216ce4f829ba3701d99c9f806548b83b720a1cafd7a2387",
-    "scripts/maintenance.py": "24c13d57ed093fceb1336beef3eb834991e13e321cd51091bd1c238e091a161c",
+    "scripts/maintenance.py": "506090d75fc1105563342ff49965bfe75c1b471289d80c33497982197091e42c",
     "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",
-    "scripts/suite_installer.py": "3d336cad6700f9b06d768cc7c96af694ad52df78c492f74930ab03f3929ef151"
+    "scripts/suite_installer.py": "f8329a8647a30cd6932d5f9099ee960ffc134f58a980cac56a669c3f25854bb0"
   },
   "runtime_dependencies": [
     "Python 3.10+ standard library",

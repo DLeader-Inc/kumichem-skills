@@ -148,6 +148,15 @@ def destination_for(host,destination=None):
 def require_website_destination(target):
     """An explicit update must not overwrite a git tree or plugin installation."""
     target=Path(target)
+    for directory in (target,target.parent,target.parent.parent):
+        lock=directory/'skills-lock.json'
+        if lock.is_file():
+            try:
+                skills=json.loads(lock.read_text()).get('skills',{})
+            except (OSError,ValueError):
+                raise SetupError('Installer lock is unreadable; preserve the installation and use its original manager.') from None
+            if not isinstance(skills,dict) or any(name.startswith('kumichem-') for name in skills):
+                raise SetupError('Skills CLI-managed installation; update it through the original skills installer.')
     for directory in (target,target.parent,target.resolve(),target.resolve().parent):
         if (directory/'.git').exists() or any((directory/name).is_file() for name in
                 ('plugin.json','.claude-plugin/plugin.json','.codex-plugin/plugin.json')):

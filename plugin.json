@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "kumichem-skills",
-  "version": "2.9.1",
+  "version": "2.9.2",
   "description": "RNA tools and research workflows through KumiChem APIs. Own account and credits required.",
   "author": {
     "name": "DLeader, Inc.",

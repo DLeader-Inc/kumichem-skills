@@ -1,5 +1,5 @@
 {
-  "version": "2.9.1",
+  "version": "2.9.2",
   "skill": "kumichem-mrna-research",
   "files": {
     "LICENSE": "538dcea13785181b16ca43e72c1e76621781ff5009bb0121015a53db0eb0966e",
@@ -29,14 +29,14 @@
     "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
     "scripts/frozen/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "scripts/frozen/sequence.py": "52ccaedacae13706ab34a6d9fb60d67ebf9132f865e23b16825826f8310a4cf5",
-    "scripts/maintenance.py": "24c13d57ed093fceb1336beef3eb834991e13e321cd51091bd1c238e091a161c",
+    "scripts/maintenance.py": "506090d75fc1105563342ff49965bfe75c1b471289d80c33497982197091e42c",
     "scripts/mrna_audit.py": "9a1d2faf1e19f4e1a86b0f5e0268ace4b11787587a4fcd927644b02018260309",
     "scripts/mrna_optimize.py": "67a806c28da514c86e7199c1271f956c5c8d44b846e7c1d0d62f0a19629081c9",
     "scripts/render_report.py": "beb32ef9468da23e9276301d7a628ad4316e7ef8688a4c5314d51926cc021ba8",
     "scripts/report_checks.py": "c0556df335e7f02accb8a800af5dd36e22760f396acf66fdd0c4b9904a30b7f7",
     "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",
     "scripts/rna_research.py": "50149ff59559d06412a7ce6b79dc974c75f815388f86a9c88c3c1b6fb94ac7ca",
-    "scripts/suite_installer.py": "3d336cad6700f9b06d768cc7c96af694ad52df78c492f74930ab03f3929ef151"
+    "scripts/suite_installer.py": "f8329a8647a30cd6932d5f9099ee960ffc134f58a980cac56a669c3f25854bb0"
   },
   "runtime_dependencies": [
     "Python 3.10+ standard library",

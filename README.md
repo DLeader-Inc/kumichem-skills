@@ -118,7 +118,7 @@ Hosted execution is governed by the service's terms and account permissions.
 ## Versions, privacy and support
 
 Website copies quietly check compatible suite updates daily between tasks.
-Git checkouts and plugin installs use Git/the host plugin manager instead; the
+Git checkouts, Skills CLI installs and plugin installs use their original manager; the
 API updater never overwrites them. Automatic plugin updates depend on the host's
 settings. Ongoing tasks keep their version locks and accepted-job origins. Local
 edits and incompatible scientific changes require review, not forced replacement.

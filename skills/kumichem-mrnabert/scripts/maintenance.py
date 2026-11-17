@@ -14,6 +14,13 @@ def _fingerprint(suite):
 def installation_manager(suite):
     """Repository/plugin owners update their own copy; never replace that cache."""
     suite=Path(suite)
+    for directory in (suite,suite.parent,suite.parent.parent):
+        lock=directory/'skills-lock.json'
+        if lock.is_file():
+            try:
+                skills=json.loads(lock.read_text()).get('skills',{})
+                if not isinstance(skills,dict) or any(name.startswith('kumichem-') for name in skills):return 'skills-cli'
+            except (OSError,ValueError):return 'skills-cli'
     for directory in (suite, suite.parent, suite.resolve(), suite.resolve().parent):
         if (directory/'.git').exists():return 'git'
         if any((directory/name).is_file() for name in

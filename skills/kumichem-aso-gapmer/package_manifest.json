@@ -1,5 +1,5 @@
 {
-  "version": "2.9.1",
+  "version": "2.9.2",
   "skill": "kumichem-aso-gapmer",
   "files": {
     "LICENSE": "538dcea13785181b16ca43e72c1e76621781ff5009bb0121015a53db0eb0966e",
@@ -33,11 +33,11 @@
     "scripts/frozen/fixed_aso_scoring.py": "db47c75cb8f5aee7c8c0b5acaf53cc9ea770fb6952d9d9eeb199b8c99ce58ff1",
     "scripts/frozen/sequence.py": "52ccaedacae13706ab34a6d9fb60d67ebf9132f865e23b16825826f8310a4cf5",
     "scripts/frozen/workflow_diagnostics.py": "4dfe1007f58bfb0879856b73aca8001b96d61ba11446cc7c0b14d7c61a688ded",
-    "scripts/maintenance.py": "24c13d57ed093fceb1336beef3eb834991e13e321cd51091bd1c238e091a161c",
+    "scripts/maintenance.py": "506090d75fc1105563342ff49965bfe75c1b471289d80c33497982197091e42c",
     "scripts/render_report.py": "beb32ef9468da23e9276301d7a628ad4316e7ef8688a4c5314d51926cc021ba8",
     "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",
     "scripts/science.py": "0d97e97bc7d66e5aa88731d8f25e31e8b0ec76cf7d69e9bf91ad0a42cbf59489",
-    "scripts/suite_installer.py": "3d336cad6700f9b06d768cc7c96af694ad52df78c492f74930ab03f3929ef151"
+    "scripts/suite_installer.py": "f8329a8647a30cd6932d5f9099ee960ffc134f58a980cac56a669c3f25854bb0"
   },
   "runtime_dependencies": [
     "Python 3.10+ standard library",
