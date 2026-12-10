@@ -89,6 +89,7 @@ fallback, with source evidence and review records. See the template license belo
 | `kumichem-derna` | Protein-to-synonymous-RNA design with its declared MFE/CAI objective |
 | `kumichem-rhodesign` | RNA inverse folding from a supplied 3D structure |
 | `kumichem-clinaso` | RNase H preference, mapped SNP overlap and supplied-ortholog evidence |
+| `kumichem-eskip2` | Score supplied exon-skipping ASO target regions with eSkip2 |
 | `kumichem-aso-gapmer` | Complete interactive/replay RNase H gapmer ASO research |
 | `kumichem-sirna-research` | Complete interactive/replay siRNA research |
 | `kumichem-mrna-research` | Complete interactive/replay coding-mRNA research without LinearDesign |

@@ -53,7 +53,9 @@ class InstallationTests(unittest.TestCase):
 
     def test_full_suite_install_is_idempotent_and_private(self):
         first=self.install();second=self.install()
-        self.assertEqual(len(first['skills']),21);self.assertEqual(first['skills'],second['skills'])
+        expected={entry['name'] for entry in json.loads((ROOT/'release.json').read_text())['skills']}
+        self.assertEqual(set(first['skills']), expected)
+        self.assertEqual(first['skills'], second['skills'])
         credentials=Path(first['credentials_file']);self.assertEqual(credentials.stat().st_mode&0o777,0o600)
         self.assertFalse(any('synthetic-local-only' in f.read_text() for f in self.target.rglob('*.json')))
         self.assertEqual(connector.update(self.config,'codex',self.target)['updated'],[])

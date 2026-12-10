@@ -1,0 +1,3 @@
+interface:
+  display_name: "KumiChem eSkip2"
+  short_description: "Score exon-skipping ASO target regions with eSkip2"

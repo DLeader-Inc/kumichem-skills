@@ -106,6 +106,12 @@
       "name": "kumichem-clinaso",
       "description": "Add RNase H preference, mapped genomic SNP overlap or supplied-ortholog similarity evidence to gapmer ASOs using KumiChem; not a full ClinASO design pipeline or calibrated activity model.",
       "license": "MIT"
+    },
+    {
+      "name": "kumichem-eskip2",
+      "description": "Score explicitly supplied exon-skipping ASO target regions using the official eSkip2 DMD_44 checkpoint through KumiChem. Use for exon-skipping region prioritization, not RNase H gapmer knockdown, toxicity or calibrated skipping percentages.",
+      "license": "MIT",
+      "version": "1.0.1"
     }
   ]
 }

@@ -13,11 +13,11 @@ def validate(root=ROOT):
     root=Path(root); release=json.loads((root/'release.json').read_text())
     licenses=json.loads((root/'licensing.json').read_text())
     assert release['version']=='2.9.5'
-    assert len(release['skills'])==21
+    assert len(release['skills'])==22
     count=0
     for entry in release['skills']:
         folder=root/'skills'/entry['name'];m=json.loads((folder/'package_manifest.json').read_text())
-        assert m['version']==release['version'] and m['skill']==entry['name']
+        assert m['version']==entry.get('version', release['version']) and m['skill']==entry['name']
         actual={p.relative_to(folder).as_posix() for p in folder.rglob('*')
                 if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc'}
         assert actual==set(m['files'])|{'package_manifest.json'}, entry['name']

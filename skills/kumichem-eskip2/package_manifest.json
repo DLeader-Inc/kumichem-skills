@@ -1,0 +1,29 @@
+{
+  "version": "1.0.1",
+  "skill": "kumichem-eskip2",
+  "files": {
+    "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
+    "SKILL.md": "aae529217a3f01309f22a109d8238cea4f50ecc8b213d0743b7163266a7a90c5",
+    "agents/openai.yaml": "0ab2473d7282d52d93c08c22b5a075530d777f3f34b3e60c6f8e68f282d210c8",
+    "references/api.md": "8c3a9323b372a5c80cd7f2ae4561c561f590d222f437d878f68a1308a4f9da5d",
+    "scripts/client.py": "0e8c1d9aff1fab9b2692c877e3a5d8962f81650a7e7070c1898b5d4fca3a0573",
+    "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
+    "scripts/maintenance.py": "506090d75fc1105563342ff49965bfe75c1b471289d80c33497982197091e42c",
+    "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",
+    "scripts/suite_installer.py": "f8329a8647a30cd6932d5f9099ee960ffc134f58a980cac56a669c3f25854bb0"
+  },
+  "runtime_dependencies": [
+    "Python 3.10+ standard library",
+    "Private Auth0-account API key"
+  ],
+  "requires": {
+    "discovery_protocol": 1,
+    "tools": {
+      "eskip2": "1.0.0"
+    }
+  },
+  "licensing": {
+    "default": "MIT",
+    "overrides": {}
+  }
+}
