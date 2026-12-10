@@ -1,5 +1,5 @@
 {
-  "version": "2.9.4",
+  "version": "2.9.5",
   "skill": "kumichem-target-safety",
   "files": {
     "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
@@ -7,7 +7,7 @@
     "assets/example.json": "b0c0f437b2ebc4aac7d47042a66dc9e307df8b593d877e91d99fdf7b49a88c3e",
     "references/api.md": "ff323142ff00e09cf88954b61476380f4d3bf18abd74667de924d870ae9ec18c",
     "references/examples.md": "ca8fc5a7d879f2715d33fe3b3733411bea71b03ef37f8494f5c34021c9c2dcda",
-    "scripts/client.py": "39de9c91979f2b82b3e82584e3e009ba048995ce72284a41db3926f96ff095b3",
+    "scripts/client.py": "bf5e9461bfe96df36344d29da52a4cdc55cdc8fce0007c7512a7713b117ffecb",
     "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
     "scripts/genetics_client.py": "8a9c79288ce3c1df1fe62caebbb7c4029513c778216f52bed1a40f9dc54d0b09",
     "scripts/maintenance.py": "506090d75fc1105563342ff49965bfe75c1b471289d80c33497982197091e42c",

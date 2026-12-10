@@ -12,6 +12,8 @@ import urllib.parse
 import urllib.request
 
 MAX_JSON = 32 * 1024 * 1024
+MAX_BATCH_PLAN_REQUEST = 2_000_000
+MAX_BATCH_PLAN_RESPONSE = 8_000_000
 
 class APIError(RuntimeError):
     def __init__(self, status, message='KumiChem request failed'):
@@ -97,17 +99,23 @@ class Client:
                 or any(part in ('.', '..') for part in path.split('/'))):
             raise ValueError('Invalid API path')
         headers = {'Authorization': 'Bearer ' + self._key, 'Accept': 'application/json'}
+        planning = method == 'POST' and path.startswith('/tools/') and path.endswith('/batch-plan')
         if operation_key is not None:
             headers['Idempotency-Key'] = operation(operation_key)
         payload = None if body is None else json.dumps(body, allow_nan=False, separators=(',', ':')).encode()
         if payload is not None:
+            if planning and len(payload) >= MAX_BATCH_PLAN_REQUEST:
+                raise APIError(413, 'Batch plan request must be under 2 MB; partition the inputs')
             headers['Content-Type'] = 'application/json'
         url = self.api_url + path + ('?' + urllib.parse.urlencode(query) if query else '')
         req = urllib.request.Request(url, data=payload, headers=headers, method=method)
+        response_limit = MAX_BATCH_PLAN_RESPONSE if planning else MAX_JSON
         try:
             with self._opener.open(req, timeout=self.timeout) as response:
-                data = response.read(MAX_JSON + 1)
-            if len(data) > MAX_JSON:
+                data = response.read(response_limit + 1)
+            if len(data) > response_limit:
+                if planning:
+                    raise APIError(502, 'Batch plan response exceeds 8 MB; partition the inputs')
                 if method == 'POST' and operation_key:
                     raise SubmissionUncertain(operation_key, path)
                 raise APIError(502, 'Response exceeds client limit; use advertised file artifacts')
@@ -121,6 +129,10 @@ class Client:
                 raise APIError(502, 'Invalid response shape')
             return value
         except urllib.error.HTTPError as error:
+            if planning and error.code == 413:
+                raise APIError(413, 'Batch plan request is too large; partition the inputs') from None
+            if planning and error.code == 422:
+                raise APIError(422, 'Invalid batch plan input; check the tool schema and planning limits') from None
             if method == 'POST' and operation_key and (error.code >= 500 or error.code == 408):
                 raise SubmissionUncertain(operation_key, path) from None
             messages = {401:'Invalid or revoked credential',403:'Account or resource access denied',404:'Resource not found',409:'State or idempotency conflict',422:'Invalid input; inspect the advertised schema',429:'Capacity or account limit reached',503:'Service unavailable'}
@@ -130,6 +142,8 @@ class Client:
                 raise SubmissionUncertain(operation_key, path) from None
             raise APIError(502, 'Invalid JSON response') from None
         except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException):
+            if planning:
+                raise APIError(503, 'Batch planner unavailable') from None
             if method == 'POST' and operation_key:
                 raise SubmissionUncertain(operation_key, path) from None
             raise APIError(503, 'Observation failed; retain accepted resource identifiers') from None
@@ -139,6 +153,12 @@ class Client:
     def tools(self): return self.request('GET', '/tools')
     def tool(self, name): return self.request('GET', '/tools/' + identifier(name))
     def quote(self, name, arguments): return self.request('POST', '/quotes', {'tool':name,'arguments':arguments})
+    def batch_plan(self, tool, arguments):
+        """Quote planned batches and return their full arguments without creating jobs."""
+        if not isinstance(arguments, dict):
+            raise ValueError('Batch arguments must be a JSON object')
+        return self.request('POST', '/tools/' + identifier(tool) + '/batch-plan', {'arguments': arguments})
+
     def atomic_session(self, title=''):
         return self.request('POST', '/sessions', {'title':title})
     def submit_tool(self, name, arguments, *, operation_key, session_id=None):

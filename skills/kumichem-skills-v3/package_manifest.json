@@ -1,14 +1,14 @@
 {
-  "version": "2.9.4",
+  "version": "2.9.5",
   "skill": "kumichem-skills-v3",
   "files": {
     "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
     "SKILL.md": "a50f6777d788689ced637808c30a11fd637b1e9fb44275f43e3f38d47e0e0a1c",
     "references/api.md": "901e4639ef23910933c160a4730540860e96f51da021c25b5fdde693494cf01a",
-    "scripts/client.py": "39de9c91979f2b82b3e82584e3e009ba048995ce72284a41db3926f96ff095b3",
+    "scripts/client.py": "bf5e9461bfe96df36344d29da52a4cdc55cdc8fce0007c7512a7713b117ffecb",
     "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
     "scripts/kumichem_skills_v3/__init__.py": "b1c6d33958d42d6b510955ac9721b5ed09547343b493baff4044f9b101ddda08",
-    "scripts/kumichem_skills_v3/client.py": "8d1831955914592d1216ce4f829ba3701d99c9f806548b83b720a1cafd7a2387",
+    "scripts/kumichem_skills_v3/client.py": "e0e18ebe0b1f30717a287c38694646f4694010777b680a4d1a2920b2074a0ab8",
     "scripts/maintenance.py": "506090d75fc1105563342ff49965bfe75c1b471289d80c33497982197091e42c",
     "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",
     "scripts/suite_installer.py": "f8329a8647a30cd6932d5f9099ee960ffc134f58a980cac56a669c3f25854bb0"

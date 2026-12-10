@@ -6,6 +6,7 @@ import fcntl
 import hashlib
 import json
 import os
+import re
 import sys
 from pathlib import Path
 import tempfile
@@ -14,6 +15,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+
+
+MAX_BATCH_PLAN_REQUEST = 2_000_000
+MAX_BATCH_PLAN_RESPONSE = 8_000_000
 
 
 def digest(obj):
@@ -32,9 +37,10 @@ def write_json(path, obj):
 
 
 class APIError(RuntimeError):
-    def __init__(self,status):
+    def __init__(self, status, message=None):
         self.status=status
-        super().__init__('API HTTP %s; request preserved, inspect account/status before retry' % status)
+        detail = message or 'request preserved, inspect account/status before retry'
+        super().__init__(f'API HTTP {status}; {detail}')
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -86,6 +92,7 @@ class Client:
                 stream.write(json.dumps({"method": method, "path": path, "outcome": outcome, "elapsed_seconds": time.monotonic() - started}) + "\n")
 
     def _request(self, method, path, body=None, idem=None):
+        planning = method == 'POST' and path.startswith('/tools/') and path.endswith('/batch-plan')
         headers = {'Authorization': 'Bearer ' + self.key, 'Content-Type': 'application/json'}
         if isinstance(body,bytes):headers['Content-Type']='application/octet-stream'
         if idem: headers['Idempotency-Key'] = idem
@@ -94,17 +101,42 @@ class Client:
             tool=urllib.parse.unquote(path.split('/')[2])
             if tool in lock['tools']:
                 headers['X-KumiChem-Contracts']=json.dumps({tool:{k:lock['tools'][tool][k] for k in ('version','schema_sha256','model_evidence_sha256','implementation_sha256') if k in lock['tools'][tool]}})
-        req = urllib.request.Request(self.url + path, data=None if body is None else body if isinstance(body,bytes) else json.dumps(body, allow_nan=False).encode(), headers=headers, method=method)
+        payload = None if body is None else body if isinstance(body, bytes) else json.dumps(body, allow_nan=False).encode()
+        if planning and payload is not None and len(payload) >= MAX_BATCH_PLAN_REQUEST:
+            raise APIError(413, 'batch plan request must be under 2 MB; partition the inputs')
+        req = urllib.request.Request(self.url + path, data=payload, headers=headers, method=method)
         try:
             with urllib.request.build_opener(NoRedirect).open(req, timeout=60) as reply:
                 if method=='GET' and '/files/' in path:
                     return reply.read(32*1024*1024+1)
+                if planning:
+                    data = reply.read(MAX_BATCH_PLAN_RESPONSE + 1)
+                    if len(data) > MAX_BATCH_PLAN_RESPONSE:
+                        raise APIError(502, 'batch plan response exceeds 8 MB; partition the inputs')
+                    try:
+                        return json.loads(data)
+                    except (ValueError, UnicodeError):
+                        raise APIError(502, 'invalid batch plan response') from None
                 return json.load(reply)
         except urllib.error.HTTPError as exc:
             # Provider bodies may contain request data. Do not dump them or headers.
+            if planning and exc.code == 413:
+                raise APIError(413, 'batch plan request is too large; partition the inputs') from None
+            if planning and exc.code == 422:
+                raise APIError(422, 'invalid batch plan input; check the tool schema and planning limits') from None
             raise APIError(exc.code) from None
         except (urllib.error.URLError, TimeoutError):
+            if planning:
+                raise APIError(503, 'batch planner unavailable') from None
             raise RuntimeError('API response unavailable; use the saved operation to recover, never create a replacement submission') from None
+
+    def batch_plan(self, tool, arguments):
+        """Quote planned batches without opening a session or creating jobs."""
+        if not isinstance(tool, str) or not re.fullmatch(r'[A-Za-z0-9_-]{1,128}', tool):
+            raise ValueError('Invalid tool identifier')
+        if not isinstance(arguments, dict):
+            raise ValueError('Batch arguments must be a JSON object')
+        return self.request('POST', '/tools/' + tool + '/batch-plan', {'arguments': arguments})
 
     def upload(self, filename):
         path=Path(filename).expanduser()
@@ -232,6 +264,8 @@ def main():
     v=sub.add_parser('check-updates');v.add_argument('--refresh',action='store_true')
     s = sub.add_parser('schema'); s.add_argument('tool')
     s = sub.add_parser('session'); s.add_argument('title')
+    s = sub.add_parser('batch-plan', help='Plan and quote batches without creating jobs')
+    s.add_argument('tool'); s.add_argument('arguments_file', help='Path to a private JSON arguments file')
     for name in ('quote', 'submit'):
         s = sub.add_parser(name); s.add_argument('tool'); s.add_argument('arguments_file')
         if name == 'submit': s.add_argument('--operation', required=True)
@@ -255,6 +289,16 @@ def main():
     elif args.command == 'resume': result = c.resume(args.operation)
     elif args.command == 'upload': result = c.upload(args.file)
     elif args.command == 'download-files': result = c.download_files(args.operation)
+    elif args.command == 'batch-plan':
+        arguments = json.loads(Path(args.arguments_file).read_text(encoding='utf-8'))
+        plan = c.batch_plan(args.tool, arguments)
+        batches = plan.get('batches') if isinstance(plan, dict) else None
+        if not isinstance(batches, list) or any(not isinstance(batch, dict) for batch in batches):
+            raise ValueError('Invalid batch plan response')
+        plan_path = Path('plans') / (digest(plan) + '.json')
+        write_json(c.root / plan_path, plan)
+        result = {**plan, 'batches': [{k:v for k,v in batch.items() if k != 'arguments'} for batch in batches],
+                  'local_plan': str(plan_path)}
     else:
         arguments = json.loads(Path(args.arguments_file).read_text())
         result = c.request('POST', '/quotes', {'tool': args.tool, 'arguments': arguments}) if args.command == 'quote' else c.submit(args.operation, args.tool, arguments)

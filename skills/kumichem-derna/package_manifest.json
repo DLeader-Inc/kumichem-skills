@@ -1,12 +1,12 @@
 {
-  "version": "2.9.4",
+  "version": "2.9.5",
   "skill": "kumichem-derna",
   "files": {
     "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
     "SKILL.md": "51b9deb05b41a2513c15a3f6791c778a50b7a2467db1a48890710cc22e33757b",
     "agents/openai.yaml": "1b3ed37ee35988e482e3267b83c6fd5156d3916607a407e6996474ee3280856f",
     "references/api.md": "b462a94ddb20d122e725f9b29247cc15c899ce07c2ddb9aca450d145530c3d1d",
-    "scripts/client.py": "39de9c91979f2b82b3e82584e3e009ba048995ce72284a41db3926f96ff095b3",
+    "scripts/client.py": "bf5e9461bfe96df36344d29da52a4cdc55cdc8fce0007c7512a7713b117ffecb",
     "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
     "scripts/maintenance.py": "506090d75fc1105563342ff49965bfe75c1b471289d80c33497982197091e42c",
     "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",

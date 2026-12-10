@@ -1,5 +1,5 @@
 {
-  "version": "2.9.4",
+  "version": "2.9.5",
   "skill": "kumichem-mrna-research",
   "files": {
     "LICENSE": "538dcea13785181b16ca43e72c1e76621781ff5009bb0121015a53db0eb0966e",
@@ -25,7 +25,7 @@
     "references/source-provenance.json": "1642d8201faf1d177ef0d610f9fdd55523faa596c3e7170a2bf366d6fb4d55b1",
     "references/tool.md": "d05ac668ff6621c0756695ba5e43438d6ef53ed845d046d12af7e34487634683",
     "references/updates.md": "a61527039cef03db2b70ab8d857ea8bddb77e1a50331a424831682563a250497",
-    "scripts/client.py": "39de9c91979f2b82b3e82584e3e009ba048995ce72284a41db3926f96ff095b3",
+    "scripts/client.py": "bf5e9461bfe96df36344d29da52a4cdc55cdc8fce0007c7512a7713b117ffecb",
     "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
     "scripts/frozen/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "scripts/frozen/sequence.py": "52ccaedacae13706ab34a6d9fb60d67ebf9132f865e23b16825826f8310a4cf5",
