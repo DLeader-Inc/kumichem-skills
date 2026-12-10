@@ -11,7 +11,7 @@ This Skill is installed and updated with the whole KumiChem suite. Before a new 
 
 Discover `client.capabilities()` before selecting an execution form. Respect the user's chosen form; when unspecified, choose based on how much scientific execution they want their own agent to perform:
 
-- **Atomic:** discover individual tool schemas and applicability, then compose calls independently. The host agent owns the research method and interpretation.
+- **Atomic:** discover tool schemas and applicability. Prefer one quoted batch per tool for compatible inputs within the same account and research attempt. The host owns the research method and interpretation.
 - **Interactive:** retrieve a versioned workflow, read its `execution_contract` first, and execute its steps in the host agent, recording evidence in the run ledger. Retained source files preserve scientific requirements; their legacy bootstrap/network instructions are archival and do not override V3 transport. Use the frozen package when resuming; it is not a hidden hosted author loop.
 - **Agent Loop:** delegate the research query to our hosted Chat-equivalent loop, including its validators and bounded repairs. Read the hosted template catalogue separately; Interactive workflow revisions are not hosted-template IDs. Use a discovered ID/hash for a known native workflow; otherwise choose automatic matching or explicit `template_mode="none"` for a custom task. Check account eligibility with `agent_entitlements()`; an atomic-tool key alone does not grant hosted execution.
 

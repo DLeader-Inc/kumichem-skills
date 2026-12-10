@@ -1,5 +1,7 @@
 # API use and recovery
 
+For inputs in the same authorized account and research attempt, prefer one quoted batch when the current schema supports it and the shared options match. Follow the advertised batch limits, retain each input's ID and requested seed where supported, and reconcile each returned item status. Keep the original operation key and observe accepted jobs by ID.
+
 The official service endpoint is `https://api.kumichem.ai/api` (hostname root is also accepted by the client). New connections default to this endpoint. Explicit URL arguments, environment settings and existing private configurations take precedence; existing Google URLs and accepted jobs remain valid. Do not change a running task’s endpoint or copy its job journal to another URL.
 
 Python 3.11+ and its standard library suffice for the bundled client/helpers. Install this folder as `~/.codex/skills/kumichem-aso-gapmer` or `.claude/skills/kumichem-aso-gapmer`; no server code or author SDK is needed. Use the host's normal skill discovery. This folder contains no API key.

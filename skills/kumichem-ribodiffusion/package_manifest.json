@@ -5,7 +5,7 @@
     "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
     "SKILL.md": "4da6ef15773025ad8056f6eb4a655618c643db22486e834eac1de02ddaa18c6d",
     "agents/openai.yaml": "56734a218d1157976050ba0941aca8607c955a3f4eb13a0abfdd6855f854e6e6",
-    "references/api.md": "d184d83353e649b0ebd4423cdf52d1d37340f318853f15df582ecf6053f2b291",
+    "references/api.md": "e6241bdd686f5baf33c86ad13f0f28b84df5b974943d3a6060ba508622380c71",
     "scripts/client.py": "39de9c91979f2b82b3e82584e3e009ba048995ce72284a41db3926f96ff095b3",
     "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
     "scripts/maintenance.py": "506090d75fc1105563342ff49965bfe75c1b471289d80c33497982197091e42c",

@@ -3,8 +3,8 @@
   "skill": "kumichem-skills-v3",
   "files": {
     "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
-    "SKILL.md": "7a95599615a045ac37cfa1dd55b0bf9c4ad7b4931e9391d7d3229e2c821288c6",
-    "references/api.md": "403ed88e6935fc288b46cbce2fdfc2e1eb1d74d0d2c5c49d3f4396655668b72c",
+    "SKILL.md": "a50f6777d788689ced637808c30a11fd637b1e9fb44275f43e3f38d47e0e0a1c",
+    "references/api.md": "901e4639ef23910933c160a4730540860e96f51da021c25b5fdde693494cf01a",
     "scripts/client.py": "39de9c91979f2b82b3e82584e3e009ba048995ce72284a41db3926f96ff095b3",
     "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
     "scripts/kumichem_skills_v3/__init__.py": "b1c6d33958d42d6b510955ac9721b5ed09547343b493baff4044f9b101ddda08",

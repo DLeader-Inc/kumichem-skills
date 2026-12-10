@@ -1,5 +1,7 @@
 # Requests and examples
 
+For inputs in the same authorized account and research attempt, prefer one quoted batch when the current schema supports it and the shared options match. Follow the advertised batch limits, retain each input's ID and requested seed where supported, and reconcile each returned item status. Keep the original operation key and observe accepted jobs by ID.
+
 Use the bundled standard-library client to discover `clinaso`, create/recover a session, quote, submit with a stable operation name, resume and finish. Commands are operated by the host agent, not the researcher. Never put API keys in commands or prompts.
 
 “Add RNase H preference evidence to these 20-nt gapmer candidates. Keep my activity/toxicity rankings and candidate selection rules unchanged.”

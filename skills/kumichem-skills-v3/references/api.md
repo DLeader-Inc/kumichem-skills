@@ -16,9 +16,13 @@ capabilities = client.capabilities()
 
 The external host selects individual tools and owns scientific composition. Discover the exact schema and applicability before requesting a quote or submitting. Preserve accepted job IDs and the operation key in the host's private research ledger.
 
+When a tool supports batches, group compatible inputs from the same authorized account and research attempt. Read the current schema for the array field, its size limits, and which options apply to the whole request. Follow any additional limit in the tool contract. Start another batch when a shared option differs or a limit is reached. A lone input can be sent as a batch of one where the contract allows it.
+
+Preserve each item's identifier, original input, requested seed where supported, and any returned item status or error. If identifiers are unavailable, keep an ordered input manifest and associate results with inputs only as the tool contract specifies. A successful job status does not establish that every item succeeded. Quote every item in each planned batch and submit those same arguments under one operation key for that batch. Keep separate attempts, accounts, and accepted jobs separate.
+
 ```python
 schema = client.tool('rna_structure')
-# arguments must follow schema; this example intentionally does not invent one.
+# Build arguments with the compatible inputs and shared options from the current schema.
 quote = client.quote('rna_structure', arguments)
 job = client.submit_tool('rna_structure', arguments, operation_key=operation_key)
 state = client.tool_job(job['job_id'])

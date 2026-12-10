@@ -3,7 +3,7 @@
   "skill": "kumichem-rna-probing",
   "files": {
     "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
-    "SKILL.md": "4dc5e5f621dfa0e804e9e58fd0fd32f27565b074005fcd83857d759cb1a7e92f",
+    "SKILL.md": "8f841be24c79057c6a4425ff23022f6423af6742eb73b2072b5ba166d95c2617",
     "assets/example.json": "ff268cdbc22c4121b1ff3578db9f562371ca2bc1d33b5e1686625b1f35e1f524",
     "references/execution.md": "fa65b11528b2acd023e0baa6c72f8f0ec224ed2dd1c2e484cc84720f26a2c760",
     "scripts/client.py": "39de9c91979f2b82b3e82584e3e009ba048995ce72284a41db3926f96ff095b3",
