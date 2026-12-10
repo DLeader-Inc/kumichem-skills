@@ -1,5 +1,6 @@
 """Read-only batch planning through the public SDK and the bundled CLI."""
 import copy
+import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
@@ -21,6 +22,7 @@ from kumichem_skills_v3 import APIError, Client
 
 TOOL = 'fixture_tool'
 PATH = f'/api/tools/{TOOL}/batch-plan'
+QUOTE_PATH = '/api/quotes'
 KEY = 'fixture-connection'
 ARGS = {
     'mode': 'fixture',
@@ -29,16 +31,17 @@ ARGS = {
         {'id': 'input-b', 'seed': 17, 'input': 'private-fixture-b'},
     ],
 }
+def make_batch(index):
+    body = {'mode': ARGS['mode'], 'items': [ARGS['items'][index]]}
+    wire = json.dumps(body, sort_keys=True, separators=(',', ':')).encode()
+    return {'batch_number': index + 1, 'input_indexes': [index],
+            'input_sha256': hashlib.sha256(wire).hexdigest(), 'arguments': body, 'quote': {'credits': 1}}
+
+
 PLAN = {
     'tool': TOOL,
-    'batch_count': 1,
-    'batches': [{
-        'batch_number': 1,
-        'input_indexes': [0, 1],
-        'input_sha256': 'f' * 64,
-        'arguments': ARGS,
-        'quote': {'credits': 2},
-    }],
+    'batch_count': 2,
+    'batches': [make_batch(0), make_batch(1)],
     'quoted_credits_total': '2',
     'scientific_jobs_created': 0,
 }
@@ -120,6 +123,7 @@ class BatchPlanCLITests(unittest.TestCase):
         self.paths = Path(temporary.name)
         self.calls = []
         self.status = 200
+        self.plan = copy.deepcopy(PLAN)
         owner = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -130,10 +134,14 @@ class BatchPlanCLITests(unittest.TestCase):
                 body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
                 owner.calls.append((self.path, self.headers.get('Authorization'),
                                     self.headers.get('Idempotency-Key'), body))
-                if self.path != PATH:
+                if self.path == PATH:
+                    data = owner.plan if owner.status == 200 else ARGS
+                elif self.path == QUOTE_PATH:
+                    data = {'credits': 1}
+                else:
                     self.send_error(404)
                     return
-                response = json.dumps(PLAN if owner.status == 200 else ARGS).encode()
+                response = json.dumps(data).encode()
                 self.send_response(owner.status)
                 self.send_header('Content-Length', str(len(response)))
                 self.end_headers()
@@ -153,13 +161,13 @@ class BatchPlanCLITests(unittest.TestCase):
                                            'api_key': KEY}), encoding='utf-8')
         self.config.chmod(0o600)
 
-    def call_cli(self):
+    def call_cli(self, *command):
         # Exercise a standalone Skill install, not only the suite's V3 entry point.
         cli = ROOT / 'skills/kumichem-rna-structure/scripts/client.py'
         env = {k:v for k,v in os.environ.items() if not k.startswith('KUMICHEM_')}
         return subprocess.run(
             [sys.executable, str(cli), '--run', str(self.paths / 'run'),
-             '--config', str(self.config), 'batch-plan', TOOL, str(self.arguments)],
+             '--config', str(self.config), *(command or ('batch-plan', TOOL, str(self.arguments)))],
             capture_output=True, text=True, env=env, timeout=10,
         )
 
@@ -168,7 +176,7 @@ class BatchPlanCLITests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.calls, [(PATH, 'Bearer ' + KEY, None, {'arguments': ARGS})])
         summary = json.loads(result.stdout)
-        self.assertEqual(summary['batches'][0], {k:v for k,v in PLAN['batches'][0].items() if k != 'arguments'})
+        self.assertEqual(len(summary['batches']), 2)
         self.assertEqual(summary['scientific_jobs_created'], 0)
         run = self.paths / 'run'
         self.assertFalse((run / 'api_state.json').exists())
@@ -176,12 +184,71 @@ class BatchPlanCLITests(unittest.TestCase):
         self.assertEqual(saved.parent, run / 'plans')
         self.assertEqual(saved.stat().st_mode & 0o777, 0o600)
         self.assertEqual(json.loads(saved.read_text()), PLAN)
+        for row, batch in zip(summary['batches'], PLAN['batches']):
+            arguments_file = Path(row['arguments_file'])
+            self.assertEqual(arguments_file, run / 'plans' / 'arguments' / (batch['input_sha256'] + '.json'))
+            self.assertEqual(arguments_file.stat().st_mode & 0o777, 0o600)
+            self.assertEqual(json.loads(arguments_file.read_text()), batch['arguments'])
+            self.assertEqual({k:v for k,v in row.items() if k != 'arguments_file'},
+                             {k:v for k,v in batch.items() if k != 'arguments'})
         self.assertEqual(json.loads(self.arguments.read_text()), ARGS)
         log = (run / 'api_calls.jsonl').read_text()
         self.assertEqual(json.loads(log)['path'], PATH.removeprefix('/api'))
         for text in (result.stdout, result.stderr, log):
             self.assertNotIn(KEY, text)
             self.assertNotIn('private-fixture-a', text)
+
+    def test_quote_consumes_the_returned_path_directly(self):
+        result = self.call_cli()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        args_file = json.loads(result.stdout)['batches'][1]['arguments_file']
+        quote = self.call_cli('quote', TOOL, args_file)
+        self.assertEqual(quote.returncode, 0, quote.stderr)
+        self.assertEqual(json.loads(quote.stdout), {'credits': 1})
+        self.assertEqual(self.calls[-1], (QUOTE_PATH, 'Bearer ' + KEY, None,
+                                         {'tool': TOOL, 'arguments': PLAN['batches'][1]['arguments']}))
+
+    def test_replan_fetches_fresh_quote_and_reuses_identical_argument_files(self):
+        first = json.loads(self.call_cli().stdout)
+        args_file = Path(first['batches'][0]['arguments_file'])
+        inode = args_file.stat().st_ino
+        self.plan['batches'][0]['quote']['credits'] = 3
+        self.plan['quoted_credits_total'] = '4'
+
+        result = self.call_cli()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        second = json.loads(result.stdout)
+        self.assertEqual(len(self.calls), 2)
+        self.assertNotEqual(first['local_plan'], second['local_plan'])
+        self.assertEqual(second['quoted_credits_total'], '4')
+        self.assertEqual(second['batches'][0]['arguments_file'], str(args_file))
+        self.assertEqual(args_file.stat().st_ino, inode)
+
+    def test_existing_mismatched_file_is_preserved(self):
+        first = json.loads(self.call_cli().stdout)
+        path = Path(first['batches'][0]['arguments_file'])
+        path.write_text('{"edited": true}\n', encoding='utf-8')
+
+        rejected = self.call_cli()
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn('Existing plan file has different contents', rejected.stderr)
+        self.assertEqual(rejected.stdout, '')
+        self.assertEqual(json.loads(path.read_text()), {'edited': True})
+
+    def test_hash_mismatch_writes_no_plan_or_batch_files(self):
+        self.plan['batches'][1]['input_sha256'] = 'f' * 64
+        rejected = self.call_cli()
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn('Invalid batch arguments or input hash', rejected.stderr)
+        self.assertEqual(rejected.stdout, '')
+        self.assertFalse((self.paths / 'run/plans').exists())
+
+    def test_server_cannot_return_more_than_64_batches(self):
+        self.plan['batches'] = [self.plan['batches'][0]] * 65
+        rejected = self.call_cli()
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn('Invalid batch plan response', rejected.stderr)
+        self.assertFalse((self.paths / 'run/plans').exists())
 
     def test_rejected_plan_creates_no_evidence_or_job(self):
         self.status = 403

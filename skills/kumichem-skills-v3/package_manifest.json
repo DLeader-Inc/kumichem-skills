@@ -5,7 +5,7 @@
     "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
     "SKILL.md": "a50f6777d788689ced637808c30a11fd637b1e9fb44275f43e3f38d47e0e0a1c",
     "references/api.md": "901e4639ef23910933c160a4730540860e96f51da021c25b5fdde693494cf01a",
-    "scripts/client.py": "bf5e9461bfe96df36344d29da52a4cdc55cdc8fce0007c7512a7713b117ffecb",
+    "scripts/client.py": "0e8c1d9aff1fab9b2692c877e3a5d8962f81650a7e7070c1898b5d4fca3a0573",
     "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
     "scripts/kumichem_skills_v3/__init__.py": "b1c6d33958d42d6b510955ac9721b5ed09547343b493baff4044f9b101ddda08",
     "scripts/kumichem_skills_v3/client.py": "e0e18ebe0b1f30717a287c38694646f4694010777b680a4d1a2920b2074a0ab8",

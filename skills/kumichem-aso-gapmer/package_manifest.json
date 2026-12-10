@@ -24,7 +24,7 @@
     "references/research-template.md": "a2eb43eccaf152939f0a03a2498977aebb444e35f1da8533bb7c3fbd67f47ce0",
     "references/source_provenance.json": "3c6b0286be2d2d70208d2960472c9c6451b5a65f14c1cad92382a08eed3587f8",
     "references/updates.md": "a61527039cef03db2b70ab8d857ea8bddb77e1a50331a424831682563a250497",
-    "scripts/client.py": "bf5e9461bfe96df36344d29da52a4cdc55cdc8fce0007c7512a7713b117ffecb",
+    "scripts/client.py": "0e8c1d9aff1fab9b2692c877e3a5d8962f81650a7e7070c1898b5d4fca3a0573",
     "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
     "scripts/frozen/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "scripts/frozen/aso_baseline_scoring.py": "a7e065edfb92f744d40465931b5c4460f7327b17268c609a69da81bccfb6bc7b",

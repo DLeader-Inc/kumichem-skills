@@ -7,7 +7,7 @@
     "assets/example.json": "c1414990065429d819f607ec66688b8c02db4acfec1f7e947091c00a42707776",
     "references/api.md": "ff323142ff00e09cf88954b61476380f4d3bf18abd74667de924d870ae9ec18c",
     "references/examples.md": "4203463ef005705ace2bea0d047f0774218d9fd43b24f8ab394786a41122ae94",
-    "scripts/client.py": "bf5e9461bfe96df36344d29da52a4cdc55cdc8fce0007c7512a7713b117ffecb",
+    "scripts/client.py": "0e8c1d9aff1fab9b2692c877e3a5d8962f81650a7e7070c1898b5d4fca3a0573",
     "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
     "scripts/maintenance.py": "506090d75fc1105563342ff49965bfe75c1b471289d80c33497982197091e42c",
     "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",

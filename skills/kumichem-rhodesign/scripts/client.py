@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import sys
 from pathlib import Path
 import tempfile
@@ -19,21 +20,46 @@ import uuid
 
 MAX_BATCH_PLAN_REQUEST = 2_000_000
 MAX_BATCH_PLAN_RESPONSE = 8_000_000
+MAX_BATCHES_PER_PLAN = 64
 
 
 def digest(obj):
     return hashlib.sha256(json.dumps(obj, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
 
 
-def write_json(path, obj):
+def write_json(path, obj, *, immutable=False):
     path = Path(path); path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     fd, temp = tempfile.mkstemp(dir=path.parent)
     try:
         with os.fdopen(fd, 'w') as stream:
-            json.dump(obj, stream, indent=2, allow_nan=False); stream.write('\n'); stream.flush(); os.fsync(stream.fileno())
-        os.replace(temp, path)
+            json.dump(obj, stream, indent=2, allow_nan=False, sort_keys=immutable)
+            stream.write('\n')
+            stream.flush()
+            os.fsync(stream.fileno())
+        if immutable:
+            link_verified_json(temp, path)
+        else:
+            os.replace(temp, path)
     finally:
         if os.path.exists(temp): os.unlink(temp)
+
+
+def link_verified_json(temp, path):
+    """Publish a complete private file once, and reuse only identical bytes."""
+    try:
+        os.link(temp, path)
+    except FileExistsError:
+        try:
+            fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        except OSError:
+            raise ValueError('Existing plan file cannot be safely reused') from None
+        with os.fdopen(fd, 'rb') as existing:
+            mode = os.fstat(existing.fileno()).st_mode
+            if not stat.S_ISREG(mode) or mode & 0o077:
+                raise ValueError('Existing plan file must be a private regular file')
+            expected = Path(temp).read_bytes()
+            if existing.read(len(expected) + 1) != expected:
+                raise ValueError('Existing plan file has different contents')
 
 
 class APIError(RuntimeError):
@@ -137,6 +163,28 @@ class Client:
         if not isinstance(arguments, dict):
             raise ValueError('Batch arguments must be a JSON object')
         return self.request('POST', '/tools/' + tool + '/batch-plan', {'arguments': arguments})
+
+    def save_batch_plan(self, plan):
+        batches = plan.get('batches') if isinstance(plan, dict) else None
+        if not isinstance(batches, list) or not 1 <= len(batches) <= MAX_BATCHES_PER_PLAN:
+            raise ValueError('Invalid batch plan response')
+        batch_files = []
+        for batch in batches:
+            body = batch.get('arguments') if isinstance(batch, dict) else None
+            if not isinstance(body, dict) or digest(body) != batch.get('input_sha256'):
+                raise ValueError('Invalid batch arguments or input hash')
+            path = self.root / 'plans' / 'arguments' / (batch['input_sha256'] + '.json')
+            batch_files.append((batch, body, path))
+
+        (self.root / 'plans').mkdir(mode=0o700, exist_ok=True)
+        summaries = []
+        for batch, body, path in batch_files:
+            write_json(path, body, immutable=True)
+            summary = {key: value for key, value in batch.items() if key != 'arguments'}
+            summaries.append({**summary, 'arguments_file': str(path)})
+        plan_path = Path('plans') / (digest(plan) + '.json')
+        write_json(self.root / plan_path, plan, immutable=True)
+        return {**plan, 'batches': summaries, 'local_plan': str(plan_path)}
 
     def upload(self, filename):
         path=Path(filename).expanduser()
@@ -264,7 +312,7 @@ def main():
     v=sub.add_parser('check-updates');v.add_argument('--refresh',action='store_true')
     s = sub.add_parser('schema'); s.add_argument('tool')
     s = sub.add_parser('session'); s.add_argument('title')
-    s = sub.add_parser('batch-plan', help='Plan and quote batches without creating jobs')
+    s = sub.add_parser('batch-plan', help='Plan and quote batches, then save their arguments locally')
     s.add_argument('tool'); s.add_argument('arguments_file', help='Path to a private JSON arguments file')
     for name in ('quote', 'submit'):
         s = sub.add_parser(name); s.add_argument('tool'); s.add_argument('arguments_file')
@@ -291,14 +339,7 @@ def main():
     elif args.command == 'download-files': result = c.download_files(args.operation)
     elif args.command == 'batch-plan':
         arguments = json.loads(Path(args.arguments_file).read_text(encoding='utf-8'))
-        plan = c.batch_plan(args.tool, arguments)
-        batches = plan.get('batches') if isinstance(plan, dict) else None
-        if not isinstance(batches, list) or any(not isinstance(batch, dict) for batch in batches):
-            raise ValueError('Invalid batch plan response')
-        plan_path = Path('plans') / (digest(plan) + '.json')
-        write_json(c.root / plan_path, plan)
-        result = {**plan, 'batches': [{k:v for k,v in batch.items() if k != 'arguments'} for batch in batches],
-                  'local_plan': str(plan_path)}
+        result = c.save_batch_plan(c.batch_plan(args.tool, arguments))
     else:
         arguments = json.loads(Path(args.arguments_file).read_text())
         result = c.request('POST', '/quotes', {'tool': args.tool, 'arguments': arguments}) if args.command == 'quote' else c.submit(args.operation, args.tool, arguments)

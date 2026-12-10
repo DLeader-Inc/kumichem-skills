@@ -6,7 +6,7 @@
     "SKILL.md": "4b187999441f97158bac1a9fae326954ac5ec565c4b8e40d0148eb3a4abac184",
     "agents/openai.yaml": "e29e587e3aedb59fd3da26902e0ec102a7b005cc4310f045553175999181c54f",
     "references/api.md": "4201d796e7940da0bf2f148be4203bd60f33ea35e74952e9c10a7fd442fbb124",
-    "scripts/client.py": "bf5e9461bfe96df36344d29da52a4cdc55cdc8fce0007c7512a7713b117ffecb",
+    "scripts/client.py": "0e8c1d9aff1fab9b2692c877e3a5d8962f81650a7e7070c1898b5d4fca3a0573",
     "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
     "scripts/maintenance.py": "506090d75fc1105563342ff49965bfe75c1b471289d80c33497982197091e42c",
     "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",
