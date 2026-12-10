@@ -28,4 +28,4 @@ request = {'items': [{'id':'rna_design','structure_pdb':Path('input.pdb').read_t
 Path('request.json').write_text(json.dumps(request))
 ```
 
-The tool returns candidate sequences and their recovery fractions, exact controls, pinned checkpoint/source and RNA-only conditioning. It does not generate an independently folded structure. Inputs must contain one selected16–300nt canonical RNA chain; at most4 items and2400 designed nucleotide work units per batch. Quotes include the actual minimum GPU service charge. A single input still uses the same batch interface.
+The tool returns candidate sequences and their recovery fractions, exact controls, pinned checkpoint/source and RNA-only conditioning. It does not generate an independently folded structure. Inputs must contain one selected12–300nt canonical RNA chain; at most4 items and2400 designed nucleotide work units per batch. Quotes include the actual minimum GPU service charge. A single input still uses the same batch interface.
