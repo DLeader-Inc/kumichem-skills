@@ -12,8 +12,8 @@ WORKFLOWS = {'kumichem-aso-gapmer','kumichem-sirna-research','kumichem-mrna-rese
 def validate(root=ROOT):
     root=Path(root); release=json.loads((root/'release.json').read_text())
     licenses=json.loads((root/'licensing.json').read_text())
-    assert release['version']=='2.9.5'
-    assert len(release['skills'])==22
+    assert release['version']=='2.10.0'
+    assert len(release['skills'])==26
     count=0
     for entry in release['skills']:
         folder=root/'skills'/entry['name'];m=json.loads((folder/'package_manifest.json').read_text())

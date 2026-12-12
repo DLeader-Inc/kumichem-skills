@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "id": "utr50a",
+      "sequence": "ACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTAC"
+    },
+    {
+      "id": "utr50b",
+      "sequence": "TGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATGCATG"
+    }
+  ]
+}

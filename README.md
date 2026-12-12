@@ -70,6 +70,12 @@ fallback, with source evidence and review records. See the template license belo
 
 ## Included capabilities
 
+New mRNA tools: Saluki relative stability (annotated full transcript, unitless),
+Optimus5Prime25/50nt UTR MRL (checkpoint-specific scales), Orthrus+MLM6-track
+embeddings (explicit CDS/splice tracks), and UTR-LM unmodified50nt single-fold
+MRL. These do not establish modified-base efficacy or calibrated protein yield.
+
+
 | Skill | Useful for |
 |---|---|
 | `kumichem-aso-activity` | Activity predictions for supplied RNase H gapmers and chemical variants |

@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "skill": "kumichem-saluki",
+  "files": {
+    "LICENSE": "db0cf5cb3d784e8290eef901051c049b2204ed77db5c2051eea1b2860626b6da",
+    "SKILL.md": "d5b638aad19df6433c24b51222a636f453087477595d9a813524564e3b087367",
+    "agents/openai.yaml": "3d7d9b69ab737f1734217ba0924cf2af3d43771735796aed26a0f66587bfdf48",
+    "assets/example.json": "300d41e05f31d2bd4551734b129beefe6d85519316d04951cfd6ea9d0b05ec32",
+    "references/api.md": "b0bf6b52f19b11a4515302e778e1740c3ab582c9db44aa08d68c00909d9d766b",
+    "scripts/client.py": "0e8c1d9aff1fab9b2692c877e3a5d8962f81650a7e7070c1898b5d4fca3a0573",
+    "scripts/compatibility.py": "1837c97caffb2e42322958303e95dcc3f362db2a99136b0aa9e3ee7f5afe92e5",
+    "scripts/maintenance.py": "506090d75fc1105563342ff49965bfe75c1b471289d80c33497982197091e42c",
+    "scripts/result_views.py": "51d5c963f8a691ce1132b086cf8eee49d2c632b59bc9152cc5a209c9d802b905",
+    "scripts/suite_installer.py": "f8329a8647a30cd6932d5f9099ee960ffc134f58a980cac56a669c3f25854bb0"
+  },
+  "runtime_dependencies": [
+    "Python 3.10+ standard library",
+    "Private Auth0-account API key"
+  ],
+  "requires": {
+    "discovery_protocol": 1,
+    "tools": {
+      "saluki": "1.0.0"
+    }
+  },
+  "licensing": {
+    "default": "MIT",
+    "overrides": {}
+  }
+}

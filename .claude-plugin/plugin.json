@@ -1,6 +1,6 @@
 {
   "name": "kumichem-skills",
-  "version": "2.9.5",
+  "version": "2.10.0",
   "description": "RNA tools and research workflows through KumiChem APIs. Own account and credits required.",
   "author": {
     "name": "DLeader, Inc.",

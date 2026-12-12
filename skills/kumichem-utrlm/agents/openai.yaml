@@ -1,0 +1,3 @@
+interface:
+  display_name: "KumiChem UTR-LM"
+  short_description: "Use hosted UTR-LM with explicit scientific scope"

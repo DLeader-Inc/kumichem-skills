@@ -1,0 +1,3 @@
+interface:
+  display_name: "KumiChem Orthrus MLM"
+  short_description: "Use hosted Orthrus MLM with explicit scientific scope"

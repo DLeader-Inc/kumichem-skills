@@ -39,10 +39,10 @@ Word，保留 Markdown 源稿、证据、图片和审阅记录。完整模板的
 
 ## 有哪些工具
 
-共 22 个 Skills，能力清单见 [English README](README.md#included-capabilities)。
+共 26 个 Skills，能力清单见 [English README](README.md#included-capabilities)。
 包括 ASO 活性、双库序列检索、RNA 二级结构、siRNA 候选、CDS 优化、寡核苷酸 QC
 与修饰表达、GWAS/gnomAD、DNA 约束优化、SHAPE/DMS 数据处理，以及 Orthrus、
-NA-MPNN、structRFM、RiboDiffusion、mRNABERT、DERNA、RhoDesign、ClinASO 和 eSkip2 的接口。
+NA-MPNN、structRFM、RiboDiffusion、mRNABERT、DERNA、RhoDesign、ClinASO、eSkip2、Saluki、Optimus5Prime、Orthrus+MLM6-track 和 UTR-LM 的接口。
 还包含 ASO／siRNA／mRNA 的完整研究流程和可委托托管 Agent 的 API 客户端。
 
 Agent 必须先发现在线工具和 schema。安装 Skill 不代表账号自动获得所有模型或托管
